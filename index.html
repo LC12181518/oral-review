@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<title>口语测试 2 · 双人对话 · 手机版</title>
+<style>
+/* ===== 基础 ===== */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f7f4ee; --card:#fff; --ink:#1f1d1a; --ink-2:#3d3934; --muted:#726b63;
+  --line:#e7e1d6; --accent:#b8451f; --accent-soft:#fbeee4; --teal:#0d6a62; --teal-soft:#e9f4f2;
+  --fs:17px; --radius:14px; --shadow:0 1px 2px rgba(60,45,30,.05),0 6px 18px rgba(60,45,30,.05);
+}
+html[data-theme="dark"]{
+  --bg:#16150f; --card:#211f19; --ink:#f0ece3; --ink-2:#d7d1c5; --muted:#a49c8f;
+  --line:#37332a; --accent:#e8845c; --accent-soft:#2c231c; --teal:#5fc4b6; --teal-soft:#1d2c2a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  font-size:var(--fs);line-height:1.72;letter-spacing:.01em;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  transition:background .2s,color .2s;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+p{margin:0 0 .9em}
+a{color:var(--accent)}
+.en{font-family:"Iowan Old Style","Palatino Linotype","Songti SC",Georgia,"Noto Serif",serif;letter-spacing:.005em}
+
+/* ===== 顶部 ===== */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:8px 0 6px}
+.brand{display:flex;align-items:center;gap:8px;padding:0 16px 6px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.brand .t1{font-size:14.5px;font-weight:600;letter-spacing:.02em}
+.brand .sp{flex:1}
+.iconbtn{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.iconbtn:active{transform:scale(.95)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  border-radius:999px;padding:6px 13px;font-size:14px;line-height:1.2;cursor:pointer;white-space:nowrap}
+.chip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chip:active{transform:scale(.97)}
+
+/* ===== 视图 ===== */
+.view{display:none;padding-top:18px}
+.view.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== 通用卡片 ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin:0 0 14px}
+.card.tight{padding:14px}
+.h1{font-size:23px;font-weight:700;line-height:1.38;margin:0 0 6px;letter-spacing:-.01em}
+.h2{font-size:18.5px;font-weight:700;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.h2 .bar{width:4px;height:17px;border-radius:2px;background:var(--accent);flex:none}
+.h3{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.06em;margin:0 0 8px}
+.muted{color:var(--muted);font-size:14.5px;line-height:1.6}
+.metas{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.meta{font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.meta b{color:var(--ink);font-weight:600}
+
+/* ===== 时间轴 ===== */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line)}
+.tl li:last-child{border-left-color:transparent;padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl .tm{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.tl .tt{font-size:15.5px;font-weight:600;margin:1px 0 2px}
+.tl .td{font-size:14.5px;color:var(--muted);line-height:1.55}
+
+/* ===== 目录 ===== */
+.toc{list-style:none;margin:0;padding:0}
+.toc li+li{margin-top:8px}
+.toc a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-shadow:var(--shadow)}
+.toc a:active{transform:scale(.995)}
+.toc .code{font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  border-radius:6px;padding:3px 7px;flex:none;font-variant-numeric:tabular-nums}
+.toc .nm{flex:1;min-width:0}
+.toc .nm b{display:block;font-size:15.5px;font-weight:600;line-height:1.35}
+.toc .nm span{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.toc .arw{color:var(--muted);font-size:16px;flex:none}
+
+/* ===== 题目 ===== */
+.q{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 10px;box-shadow:var(--shadow)}
+.q .qn{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.12em}
+.q .qt{font-size:16.5px;line-height:1.62;margin-top:4px}
+
+/* ===== 骨架卡表格 ===== */
+.sk{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.sk .row{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:11px 13px;border-bottom:1px solid var(--line)}
+.sk .row:last-child{border-bottom:0}
+.sk .row:nth-child(odd){background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.sk .c1{font-size:13px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.5}
+.sk .c1 span{display:block;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0}
+.sk .c2{font-size:15.5px;line-height:1.6}
+
+/* ===== 对话 ===== */
+.dlg{margin:0}
+.turn{display:flex;gap:9px;margin:0 0 10px;align-items:flex-start}
+.turn .who{flex:none;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;margin-top:2px}
+.turn.a .who{background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.turn.b .who{background:var(--teal-soft);color:var(--teal);border:1px solid color-mix(in srgb,var(--teal) 30%,transparent)}
+.turn .say .zh{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:5px;font-weight:500;letter-spacing:0}
+.turn .say{flex:1;min-width:0;font-size:16.5px;line-height:1.68;padding:10px 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.turn.a .say{border-left:3px solid var(--accent)}
+.turn.b .say{border-left:3px solid var(--teal)}
+.turn .say em{font-style:normal;border-bottom:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);padding-bottom:1px}
+
+/* ===== 标记行 ===== */
+.marks{font-size:13.5px;line-height:1.65;color:var(--ink-2);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:11px 12px}
+.marks b{color:var(--accent);font-weight:700}
+
+/* ===== 词条 ===== */
+.words{display:flex;flex-wrap:wrap;gap:7px}
+.wd{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 10px;font-size:14px;line-height:1.4}
+.wd b{font-weight:600;margin-right:5px}
+.wd span{color:var(--muted)}
+
+/* ===== 折叠 ===== */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;box-shadow:var(--shadow);overflow:hidden}
+details>summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:16px;font-weight:600;display:flex;align-items:center;gap:9px}
+details>summary::-webkit-details-marker{display:none}
+details>summary .tag{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:2px 6px;flex:none}
+details>summary .tt{flex:1;min-width:0}
+details>summary .cx{flex:none;color:var(--muted);font-size:13px;transition:transform .2s}
+details[open]>summary .cx{transform:rotate(90deg)}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.dbody{padding:13px 15px 15px}
+
+/* ===== 句条 ===== */
+.sent{padding:10px 0;border-bottom:1px solid var(--line)}
+.sent:last-child{border-bottom:0;padding-bottom:0}
+.sent .s1{font-size:16.5px;line-height:1.66}
+.sent .s2{font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* ===== 按钮 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);border-radius:11px;padding:10px 14px;font-size:15px;font-weight:500;
+  cursor:pointer;font-family:inherit;line-height:1.3}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn.ghost{background:transparent}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+
+/* ===== 导航页脚 ===== */
+.pager{display:flex;gap:9px;margin:6px 0 4px}
+.pager .btn{flex:1}
+.pager .btn .lab{font-size:12px;color:var(--muted);display:block}
+.pager .btn .nm{font-size:14.5px;font-weight:600}
+
+/* ===== 速查 ===== */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin:0 0 13px;box-shadow:var(--shadow)}
+.cheat .head{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cheat .head .code{font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.cheat .head .nm{font-size:17px;font-weight:700}
+.cheat .head .nq{font-size:12.5px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.cheat ol{margin:0;padding-left:1.15em}
+.cheat li{margin:0 0 7px;font-size:15.8px;line-height:1.62}
+.cheat li b{font-weight:700}
+.cheat .eg{font-size:14px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:9px;line-height:1.55}
+
+/* ===== 表单 ===== */
+.field{margin:0 0 11px}
+.field label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;line-height:1.5}
+.field textarea{min-height:60px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 40%,transparent);outline-offset:1px}
+.logitem{border-top:1px solid var(--line);padding:11px 0;font-size:14.5px;line-height:1.6}
+.logitem:first-child{border-top:0}
+.logitem .lt{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.logitem .d{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.logitem .t{font-weight:600}
+.logitem .u{font-size:13px;color:var(--accent);font-weight:600}
+.logitem .x{font-size:12.5px;color:var(--muted);text-decoration:underline;cursor:pointer;margin-left:auto}
+.logitem .k{font-size:14px;color:var(--ink-2);margin-top:3px}
+
+/* ===== 悬浮计时器 ===== */
+.fab{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;
+  width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);
+  font-size:12px;font-weight:700;letter-spacing:.02em;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(30,20,10,.28);cursor:pointer;font-variant-numeric:tabular-nums}
+.fab small{font-size:9px;font-weight:500;opacity:.7;letter-spacing:.1em}
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.on{display:block}
+.sheet .mask{position:absolute;inset:0;background:rgba(20,14,8,.45)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:18px 18px 0 0;
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.tnum{font-size:64px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
+.tnum.warn{color:var(--accent)}
+.tphase{text-align:center;font-size:15px;color:var(--muted);min-height:22px;margin-top:2px}
+.tbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin:14px 0 16px}
+.tbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s linear}
+.tbtns{display:flex;gap:9px}
+.tbtns .btn{flex:1}
+
+/* ===== 其他 ===== */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--teal);flex:none;white-space:nowrap;
+  background:var(--teal-soft);border-radius:999px;padding:3px 9px;font-weight:600}
+.hr{height:1px;background:var(--line);margin:16px 0;border:0}
+.note{font-size:14px;color:var(--muted);line-height:1.62;border-left:2px solid var(--line);padding-left:10px;margin:10px 0 0}
+.blur{filter:blur(5px);transition:filter .15s;cursor:pointer}
+.blur.show{filter:none}
+.foot{text-align:center;font-size:12.5px;color:var(--muted);padding:18px 0 8px;line-height:1.6}
+.cov{padding:9px 0;border-bottom:1px dashed var(--line)}
+.cov:last-child{border-bottom:0;padding-bottom:0}
+.cov:first-child{padding-top:0}
+.cov .cq{font-weight:700;font-size:14.5px;line-height:1.55}
+.cov .ca{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="t1">口语测试 2 · 双人对话</span>
+      <span class="sp"></span>
+      <button class="iconbtn" id="fsBtn" title="字号">Aa</button>
+      <button class="iconbtn" id="thBtn" title="夜间模式">☾</button>
+    </div>
+    <nav class="chips" id="nav"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= 首页 ================= -->
+<section class="view" id="v-home">
+  <div class="card">
+    <h1 class="h1">三分钟，两个人，四道题</h1>
+    <p class="muted" style="margin:0">2026 级 · 第 16 教学周（12.21–12.25）随堂 · 限时 3 分钟 · 脱稿 · 每组 2 人 · 当天随机抽 1 题</p>
+    <div class="metas">
+      <span class="meta"><b>4</b> 篇好背稿</span>
+      <span class="meta"><b>297–323</b> 词</span>
+      <span class="meta">约 <b>2:28–2:42</b></span>
+      <span class="meta"><b>9</b> 问全覆盖</span>
+      <span class="meta">五项评分 <b>各 2 分</b></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>三分钟怎么走</span></h2>
+    <ul class="tl">
+      <li><div class="tm">0:00–0:15</div><div class="tt">双方各一句 · 拆题＋分工</div><div class="td">把题读成两半，当场分工。这一句就拿到 Interaction 分。</div></li>
+      <li><div class="tm">0:15–1:15</div><div class="tt">第一问：观点＋一个自己的例子</div><div class="td">短句交替，例子必须带时间 / 地点 / 人。</div></li>
+      <li><div class="tm">1:15–2:15</div><div class="tt">第二问：先接住对方，再给自己的理由</div><div class="td">I see your point, but… 先同意一半，再补自己的。</div></li>
+      <li><div class="tm">2:15–2:45</div><div class="tt">互相追问：追问一个细节＋澄清一次＋抢一次话</div><div class="td">这一段是 1 分和 2 分的分水岭。</div></li>
+      <li><div class="tm">2:45–3:00</div><div class="tt">一句收束，自然停</div><div class="td">不说 In conclusion，也不要突然安静等老师喊停。</div></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>目录</span></h2>
+    <ul class="toc" id="toc"></ul>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>怎么用（好背版）</span></h2>
+    <p style="margin:0 0 .7em"><b>为什么好背</b>：四篇共用同一套骨架（拆题 → 观点＋例子 → 让步转折 → 追问 → 收束）和同一批衔接词（Right, exactly. / Fair enough. / Sorry, do you mean…? / Sorry to cut in, but…）。背会一篇的开头结尾，四篇都能用。每句都拆成 ≤ 15 词的短句，中文提示在英文下面，先懂再背。</p>
+    <p style="margin:0 0 .7em"><b>考前一天</b>：只看四张骨架卡，按“中文提示 → 英文短句”过一遍；每个例子只记 3 个关键词（如 U1：电影社 / 305 教室 / 倒排 deadline）。</p>
+    <p style="margin:0 0 .7em"><b>进场前 5 分钟</b>：抽到题先看该单元骨架卡，双方 15 秒内定分工，再各自说第一句。</p>
+    <p style="margin:0 0 .7em"><b>考场</b>：句子短，语速放慢、句间留半拍，约 2:30–2:45，不超过 3 分钟。忘词就用附录 A 的功能句顶住——说这些句子本身也在得分。</p>
+    <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」听读音。</p>
+  </div>
+</section>
+
+<!-- ================= 单元页 ================= -->
+<section class="view" id="v-unit"></section>
+
+<!-- ================= 备用例子 ================= -->
+<section class="view" id="v-extra">
+  <div class="card">
+    <h1 class="h1">备用例子库</h1>
+    <p class="muted" style="margin:0">抽到的题不变、例子不够用就换这一组。每组四句，开头就是可替换的那一句；换掉主轴稿里的例子即可，问题与分工不动。</p>
+  </div>
+  <div id="extraList"></div>
+</section>
+
+<!-- ================= 附录 ================= -->
+<section class="view" id="v-appendix">
+  <div class="card">
+    <h1 class="h1">附录 A–C</h1>
+    <p class="muted" style="margin:0">互动功能句、陌生话题应急开场、五项评分要点。想不出内容时，说这些句子本身也在得分。</p>
+  </div>
+  <div id="appendixList"></div>
+</section>
+
+<!-- ================= 词表 ================= -->
+<section class="view" id="v-words">
+  <div class="card">
+    <h1 class="h1">单元词表</h1>
+    <p class="muted" style="margin:0">只收六级及以上、或四级里偏难的词。每单元挑 6 个能主动说出口的就够。</p>
+    <div class="btnrow" style="margin:12px 0 0">
+      <button class="btn" id="blurBtn">遮住释义自测</button>
+    </div>
+  </div>
+  <div id="wordList"></div>
+</section>
+
+<!-- ================= 排练记录 ================= -->
+<section class="view" id="v-log">
+  <div class="card">
+    <h1 class="h1">排练记录</h1>
+    <p class="muted" style="margin:0">每天随机抽一个话题、掐表 3 分钟、两个人对着坐不拿稿。只记一个下次要改的动作，不要记一堆。</p>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>记一次</span></h2>
+    <div class="field"><label>日期</label><input type="date" id="f-date"></div>
+    <div class="field"><label>抽到的话题</label>
+      <select id="f-topic">
+        <option>U1 College Life</option>
+        <option>U2 Parents’ Love</option>
+        <option>U4 Social Media</option>
+        <option>U5 Friendship</option>
+      </select>
+    </div>
+    <div class="field"><label>用时（分:秒）</label><input type="text" id="f-time" inputmode="numeric" placeholder="2:52"></div>
+    <div class="field"><label>卡住的那一句</label><input type="text" id="f-stuck" placeholder="例如：说到第二个理由时断了"></div>
+    <div class="field"><label>下次只改一个动作</label><input type="text" id="f-fix" placeholder="例如：每个例子砍一句，只留时间＋地点＋人"></div>
+    <div class="btnrow" style="margin:4px 0 0">
+      <button class="btn primary" id="saveLog">保存这次</button>
+      <button class="btn ghost" id="clearLog">清空全部</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>已经记下的</span></h2>
+    <div id="logList"><p class="muted" style="margin:0">还没有记录。练完一次就记一行，五次以内就能看出该改哪一件事。</p></div>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>三次以内最该先改的三件事</span></h2>
+    <p style="margin:0 0 .7em"><b>总是超时</b>：把两个例子各砍一句，只留「时间＋地点＋人」，别展开细节。</p>
+    <p style="margin:0 0 .7em"><b>总是冷场</b>：每次答完加一句回抛（What about you? / Have you seen the same thing?），先把话头递出去。</p>
+    <p style="margin:0"><b>听起来像背稿</b>：把稿子合上，只留骨架卡上的关键词，用中文说一遍再翻英文，逼自己换词。</p>
+  </div>
+</section>
+
+<!-- ================= 速查 ================= -->
+<section class="view" id="v-cheat">
+  <div class="card">
+    <h1 class="h1">考前一页速查</h1>
+    <p class="muted" style="margin:0">抽到题后 15 秒内完成分工，然后照骨架往下走。这一页只留中文骨架，英文现场说。</p>
+  </div>
+  <div id="cheatList"></div>
+</section>
+
+<div class="foot">口语测试 2 · 双人对话 · 好背版 · 手机版<br>四篇覆盖考试要求全部 9 问 · 短句 · 五项评分动作齐全</div>
+</main>
+
+<button class="fab" id="fab"><span id="fabT">3:00</span><small>计时</small></button>
+
+<div class="sheet" id="sheet">
+  <div class="mask" data-close="1"></div>
+  <div class="panel">
+    <div class="tnum" id="tnum">3:00</div>
+    <div class="tphase" id="tphase">点「开始」，按 0:00 的一句话分工</div>
+    <div class="tbar"><i id="tprog"></i></div>
+    <div class="tbtns">
+      <button class="btn primary" id="tStart">开始</button>
+      <button class="btn" id="tReset">重置</button>
+      <button class="btn ghost" id="tClose">收起</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================== 数据 ================== */
+const TQ = {
+  u1:['What can students do to make their college experience more rewarding?',
+      'Some students say college is primarily about getting a degree and a good job. Others say it is about finding out who you are. Which view is closer to yours, and why?'],
+  u2:['What can young people do to build a harmonious relationship with their parents?',
+      'Some people believe that loving your parents means obeying them. Others believe it means being honest with them, even when you disagree. What is your opinion?'],
+  u4:['How does the rise of social media affect people’s mental health?',
+      'Do you think online communication can ever fully replace face-to-face conversation? Why or why not?'],
+  u5:['There is an old Chinese saying: “Friendship with a man is friendship with his virtue.” How do you understand this?',
+      'What qualities do you value most in a friend?',
+      'Have your standards changed since you came to college?']
+};
+
+const UNITS = [
+{
+  id:"u1", code:"U1-1", en:"College Life", zh:"大学生活：怎么过得值（好背版·全问题覆盖）",
+  words:320, dur:"2:40",
+  sk:[
+    ["0:00–0:15", "双方一句", "拆题＋分工：“how to make college rewarding” / “degree or yourself”"],
+    ["0:15–1:10", "A 起，交替", "Q1：A 的答案“一学期只换一件事”（退电影社、进比赛队），B 澄清是换不是加"],
+    ["1:10–1:55", "A 起，交替", "例子：305 教室首轮出局 → 学会倒排 deadline；B 抢话追问“分数不写失败”"],
+    ["1:55–2:30", "B 起，交替", "Q2：A 站学位＋好工作（成绩单开第一道门），B 说 college 也是 finding who I am"],
+    ["2:30–2:45", "互相追问", "B 问“没梦想的人怎么办”，A 答“先拿学位再试”"],
+    ["2:45–3:00", "任一方", "If 虚拟＋一句收束，停"]
+  ],
+  cover:[
+    ["Q1 怎样让大学经历更有收获？", "A：一学期只做一件事——一门选修＋一次比赛；退掉电影社，不加课"],
+    ["Q2 学位/好工作 vs 认识自己，你站哪边？为什么？", "A：站学位——好成绩单打开好工作的第一道门；B：大学也是 finding who I am；最后合题：degree is the floor, trying is the rest"]
+  ],
+  script:[
+    ["A", "Ready? Two parts: how to make college rewarding, and degree or yourself. Which first?", "拆题＋分工（背开头这一句就够）"],
+    ["B", "Rewarding first. You start, and I’ll take the degree part.", "接题＋分工"],
+    ["A", "Okay. My answer is one thing a term: one elective, one contest.", "Q1 观点：一学期只加一件事"],
+    ["B", "Sorry, do you mean you add them on top of your classes?", "澄清（追问细节）"],
+    ["A", "No, I swap. I dropped a club before I joined the contest team.", "解释：是替换不是叠加"],
+    ["B", "Wait, which club did you drop?", "追问"],
+    ["A", "The film club. I liked it, but I never had time.", "具体：退了电影社"],
+    ["B", "Fair enough. I always say yes too much and lose my evenings.", "附和＋自嘲"],
+    ["A", "Right, exactly. Last term I joined three clubs and finished nothing.", "附和＋反例"],
+    ["B", "Hang on — sorry to cut in, but did the contest teach you anything?", "抢话＋追问"],
+    ["A", "It did. We lost in the first round, in room 305.", "具体例子：首轮出局"],
+    ["B", "And what did you learn from losing?", "再追问"],
+    ["A", "I learned to plan backwards from the deadline. That habit stays after college.", "收获＋定语从句"],
+    ["B", "That is a skill, not a story. So the loss was worth it?", "追问态度"],
+    ["A", "Yes. I still use that plan in my lab work.", "肯定＋现在还在用"],
+    ["B", "Good. Now, which view is closer to you: degree or yourself?", "Q2 点题（原话）"],
+    ["A", "The degree view, I think. A good transcript opens the door to a good job.", "Q2 立场＋理由：好工作"],
+    ["B", "Why do you think so?", "追问理由"],
+    ["A", "Because a degree is the first thing employers check.", "补一条理由"],
+    ["B", "I see your point, but college is also about finding who I am.", "让步＋另一派观点（原话）"],
+    ["A", "Fair enough. But without a degree, no door opens at all.", "退一步反驳"],
+    ["B", "True. So maybe we don’t really disagree.", "找共识"],
+    ["A", "Maybe not. The degree is the floor, and trying is the rest.", "金句收束（背这一句）"],
+    ["B", "What about a student with no clear dream?", "追问新情况"],
+    ["A", "Start with a degree, then try things. A plan can grow.", "给办法"],
+    ["B", "That sounds reasonable. I like the idea of small steps.", "附和"],
+    ["A", "If I had kept three clubs, I would have been exhausted.", "If 虚拟（语法分）"],
+    ["B", "Right. One thing a term is enough.", "回到主张"],
+    ["A", "So my short answer is: choose a little, and finish it.", "收束自己"],
+    ["B", "And the degree opens the door. That’s about it from us.", "收束全组"]
+  ],
+  marks:"追问 <b>4</b> · 澄清 <b>1</b> · 抢话 <b>1</b> · 附和 <b>3</b>　｜　加分：If 虚拟、定语从句　｜　Q1/Q2 每一小问都有直接回答（见上方覆盖核对）",
+  vocab:[["rewarding", "有收获的"], ["elective", "选修课"], ["contest", "比赛"], ["deadline", "截止日期"], ["transcript", "成绩单"], ["habit", "习惯"], ["swap", "替换"], ["exhausted", "精疲力竭的"]]
+},
+{
+  id:"u2", code:"U2-1", en:"Parents’ Love", zh:"亲情：和谐与坦诚（好背版·全问题覆盖）",
+  words:315, dur:"2:38",
+  sk:[
+    ["0:00–0:15", "双方一句", "拆题：“build a harmonious relationship” / “obey or be honest”"],
+    ["0:15–1:10", "B 起，交替", "Q1：每周一次固定电话，先问他们好不好；A 反例“回消息晚”；B 支招发午饭照片"],
+    ["1:10–1:55", "A 起，交替", "A 的难题：父母要我转金融；B 追问态度，A 说“只点头两个月＝回避”"],
+    ["1:55–2:30", "互相追问", "Q2：沉默不是服从；诚实但注意语气和时机——“Even when you disagree?” “Yes, especially then.”"],
+    ["2:30–2:45", "A 起，交替", "例子：散步时摊开实验和招聘清单，父亲没说话却转发招聘广告"],
+    ["2:45–3:00", "任一方", "谚语＋呼应开头＋一句收束，停"]
+  ],
+  cover:[
+    ["Q1 年轻人能做什么来和父母建立和谐关系？", "B：每周一次固定电话，先问他们好不好；发午饭照片报平安（10 秒）；A：承认自己回消息太晚"],
+    ["Q2 爱父母＝听话，还是意见不同也坦诚？你的看法？", "A：坦诚，但要选好语气和时机；B 追问 “Even when you disagree?” A 明确 “Yes, especially then.” 沉默不是 obedience"]
+  ],
+  script:[
+    ["A", "Three minutes. First, how to build a harmonious relationship with parents. Then, obey or be honest.", "拆题（两问＋关键词 harmonious）"],
+    ["B", "You start. For me, it is one fixed call a week.", "Q1 观点：每周固定电话"],
+    ["A", "Sorry, do you mean you never talk about your grades?", "澄清"],
+    ["B", "I do, but not first. First I ask how they are.", "解释：先问人，再问成绩"],
+    ["A", "That is warm. My parents text me every day, and I answer late.", "对照＋自己的反面例子"],
+    ["B", "Hang on — sorry to cut in, but a late answer hurts more than none.", "抢话＋点出问题"],
+    ["A", "I see your point. Some days I really have nothing to say.", "让步"],
+    ["B", "Then send a photo of your lunch. It says: I am fine.", "给办法（例子）"],
+    ["A", "That is easy enough. I will try it this week.", "接受建议"],
+    ["B", "Good. One photo costs ten seconds.", "补一句"],
+    ["A", "But my bigger problem is different.", "过渡到第二问"],
+    ["B", "What is it?", "追问"],
+    ["A", "They want me to change my major to finance.", "例子：父母要转专业"],
+    ["B", "Sorry, I didn’t catch that. Leave computer science?", "没听清＋确认"],
+    ["A", "Yes. They think coding is unstable and risky.", "原因"],
+    ["B", "Do you agree with them?", "追问态度"],
+    ["A", "No. But I understand they worry about my future.", "理解＋不同意"],
+    ["B", "Then what do you want them to see?", "追问"],
+    ["A", "That I can find work and still love it.", "一句话说清诉求"],
+    ["B", "And what did you say to them?", "追问"],
+    ["A", "Nothing for two months. I just nodded on the phone.", "承认：只点头＝回避"],
+    ["B", "That is silence, not obeying. It looks like agreement.", "点破：沉默≠服从"],
+    ["A", "True. If I had spoken earlier, we would be less stuck.", "If 虚拟（语法分）"],
+    ["B", "So, obey or be honest: what is your opinion?", "Q2 点题"],
+    ["A", "Honest, but with a calm tone and a good time.", "Q2 立场＋条件"],
+    ["B", "Even when you disagree with them?", "追问考试原话"],
+    ["A", "Yes, especially then. Say it once, in private.", "正面回答：尤其不同意时"],
+    ["B", "Right, exactly. A walk, not the dinner table.", "附和＋具体场景"],
+    ["A", "Last week we walked. I showed them my lab and a job list.", "例子：散步时谈"],
+    ["B", "And how did they take it?", "追问结果"],
+    ["A", "My father said nothing, then sent me a job ad.", "细节：父亲转发招聘"],
+    ["B", "That is a good sign. He is listening.", "解读＋安慰"],
+    ["A", "Blood is thicker than water. But trust needs talks.", "谚语（加分）"],
+    ["B", "And I will call on Sunday. That’s about it from us.", "呼应 Q1＋收束全组"]
+  ],
+  marks:"追问 <b>6</b> · 澄清 <b>2</b> · 抢话 <b>1</b> · 附和 <b>2</b>　｜　加分：If 虚拟、谚语　｜　“harmonious / obey / be honest / even when you disagree” 全部原话点题",
+  vocab:[["harmonious", "和谐的"], ["obey", "服从"], ["honest", "坦诚的"], ["major", "专业"], ["finance", "金融"], ["unstable", "不稳定的"], ["risky", "有风险的"], ["tone", "语气"]]
+},
+{
+  id:"u4", code:"U4-1", en:"Social Media", zh:"社交媒体：心理与人际（好背版·全问题覆盖）",
+  words:323, dur:"2:42",
+  sk:[
+    ["0:00–0:15", "双方一句", "拆题：“How does social media affect mental health?” / “fully replace face-to-face?”"],
+    ["0:15–1:10", "A 起，交替", "Q1：app 不坏、用法坏；例子刷短视频到两点，第二天 wired、slow、late"],
+    ["1:10–1:55", "交替", "两条规则：手机放桌充电、晚上关弹窗；B 反例“家人群”"],
+    ["1:55–2:25", "B 起，交替", "Q2：不能完全替代——文字没语气，“Fine” 能有三层意思，沉默打不出来"],
+    ["2:25–2:45", "互相追问", "线上是 bridge、不是 home；面对面每周至少见一个朋友"],
+    ["2:45–3:00", "任一方", "If 虚拟＋谚语＋一句收束，停"]
+  ],
+  cover:[
+    ["Q1 社交媒体的兴起怎样影响人的心理健康？", "A：占睡眠、情绪变差（wired, slow, mood dropped）；算法只喂你喜欢看的；比较“别人的最好一天”"],
+    ["Q2 线上交流能否完全取代面对面？为什么能/不能？", "B：不能完全取代——它是 supplement 不是 replacement；文字丢掉 tone；沉默打不出来；对远友是 bridge，不是 home"]
+  ],
+  script:[
+    ["A", "Three minutes. First: how does social media affect mental health? Then: online or face to face?", "拆题（Q1 用原话）"],
+    ["B", "I’ll take the first. You go.", "接题"],
+    ["A", "Okay. My view is simple: the app is not bad, but the use is.", "Q1 观点"],
+    ["B", "Can you give me an example?", "追问"],
+    ["A", "Last month I watched short videos until two in the morning.", "例子：刷到凌晨两点"],
+    ["B", "Sorry, do you mean you could not stop?", "澄清"],
+    ["A", "Right. The app learns what holds your thumb.", "解释：算法抓人"],
+    ["B", "Fair enough. And how did you feel the next day?", "附和＋追问感受"],
+    ["A", "Wired, slow, and late for class. My mood dropped.", "心理健康影响（三个词并列好背）"],
+    ["B", "That sounds bad. Did you change anything?", "追问做法"],
+    ["A", "Yes. Now my phone sleeps on the desk, not by my bed.", "规则一：手机放桌"],
+    ["B", "Does it work?", "追问效果"],
+    ["A", "Most nights. I fall asleep faster than before.", "效果"],
+    ["B", "My case is the same. Everyone online seems to be winning.", "对照＋比较"],
+    ["A", "Exactly. We compare our Tuesday with their best day.", "金句"],
+    ["B", "Hang on — sorry to cut in, but is that the app’s fault?", "抢话＋质疑"],
+    ["A", "Both. It feeds us, and we keep looking.", "各打一半"],
+    ["B", "So what else helps?", "追问办法"],
+    ["A", "Small rules. I turn off pop-ups at night.", "规则二：关弹窗"],
+    ["B", "That’s a good point. I put my phone in a drawer at dinner.", "附和＋自己的规则"],
+    ["A", "I see your point, but the phone is not only bad.", "让步转折"],
+    ["B", "True. My family group chat keeps me close to my grandma.", "反例：家人群"],
+    ["A", "Now the second question: can online talk fully replace face-to-face?", "Q2 点题（原话）"],
+    ["B", "No. It is a supplement, not a replacement.", "Q2 立场"],
+    ["A", "Why not?", "追问原因"],
+    ["B", "Text loses your tone. “Fine” can mean three things.", "理由一：没语气"],
+    ["A", "And a real friend can sit with you in silence.", "理由二：沉默陪伴"],
+    ["B", "Exactly. You can’t type a silence.", "金句"],
+    ["A", "But it is cheaper and faster.", "替对方说反方"],
+    ["B", "Faster, yes. But not deeper.", "让步＋转折"],
+    ["A", "For friends far away, online is a bridge.", "让步：异地是桥"],
+    ["B", "A bridge, not a home. Meet one friend a week.", "比喻＋规则"],
+    ["A", "If I were you, I would put the phone in my bag at dinner.", "If 虚拟（语法分）"],
+    ["B", "Good idea. Practice makes perfect, even at putting it down.", "谚语（加分）"],
+    ["A", "So my short answer is: use it with a purpose.", "收束自己"],
+    ["B", "And keep real rooms real. That’s about it from us.", "收束全组"]
+  ],
+  marks:"追问 <b>5</b> · 澄清 <b>1</b> · 抢话 <b>1</b> · 附和 <b>3</b>　｜　加分：If 虚拟、谚语、比较结构　｜　Q1（mental health）与 Q2（fully replace + why）均原话点题",
+  vocab:[["mental health", "心理健康"], ["thumb", "拇指"], ["wired", "亢奋的"], ["mood", "情绪"], ["compare", "比较"], ["pop-up", "弹窗"], ["drawer", "抽屉"], ["supplement", "补充"], ["replacement", "替代品"], ["silence", "沉默"]]
+},
+{
+  id:"u5", code:"U5-1", en:"Friendship", zh:"友谊：友其德（三问连发 · 好背版·全覆盖）",
+  words:297, dur:"2:28",
+  sk:[
+    ["0:00–0:15", "双方一句", "三问点名：the saying / the qualities / any change"],
+    ["0:15–1:05", "B 起，交替", "Q1：B 释义“选人品不选笑话”，A 回扣 virtue=character，例子室友手抄笔记"],
+    ["1:05–1:50", "交替", "Q2：诚实＋忠诚 → A 补“勇气” → 让步“私下说一次，别伤人”"],
+    ["1:50–2:30", "A 起，交替", "Q3：标准变了——高中选“好玩”，现在看“方向”；B 举大一和好友吵架后聊两小时"],
+    ["2:30–2:45", "互相追问", "A 说更包容；B 金句“更宽也更严”"],
+    ["2:45–3:00", "任一方", "If 虚拟＋谚语＋一句收束，停"]
+  ],
+  cover:[
+    ["Q1 怎么理解 “友也者，友其德也”？", "B：交的是人品不是笑话；A：virtue=character，守信是底线；例子：室友发烧手抄笔记、私下指出作品弱点"],
+    ["Q2 你最看重朋友哪些品质？", "B：honesty + loyalty（无聊时还留下）；A：courage（当面说难听话）；边界：私下、说一次、为你好"],
+    ["Q3 上大学后你的标准变了吗？", "B：变了——高中选 fun，现在看 shared direction；A：更 tolerant；合：wider on the surface, firmer at the bottom"]
+  ],
+  script:[
+    ["A", "Okay, three questions: the saying, the qualities, and any change. Let’s start.", "三问点名（开头背死）"],
+    ["B", "The saying means: befriend the person, not his jokes.", "Q1 释义"],
+    ["A", "Right, exactly. Friendship with his virtue: choose his character.", "Q1 回扣原话"],
+    ["B", "Virtue sounds old, but it is simple: he keeps his word.", "落到一句话"],
+    ["A", "Can you give me an example?", "追问例子"],
+    ["B", "Last exam week I had a fever. My roommate copied notes for me by hand.", "例子：发烧＋手抄笔记"],
+    ["A", "Sorry, do you mean he wrote them out, not just sent a photo?", "澄清"],
+    ["B", "By hand, at one a.m. He asked for nothing back.", "细节＋不计回报"],
+    ["A", "That is a friend with virtue.", "评价"],
+    ["B", "He also told me my idea was weak, in private.", "补充：私下说真话"],
+    ["A", "And did you listen?", "追问"],
+    ["B", "I did, a week later. He was right.", "承认＋结果"],
+    ["A", "That is real honesty. Now, what qualities do you value most?", "转 Q2（原话）"],
+    ["B", "Honesty first, then loyalty. Someone who stays when it is boring.", "Q2：诚实＋忠诚"],
+    ["A", "I see your point, but honesty can become rudeness.", "让步＋边界"],
+    ["B", "Fair enough. Say it once, in private, and mean to help.", "附和＋给边界"],
+    ["A", "I would add courage.", "补一个品质"],
+    ["B", "Why courage?", "追问"],
+    ["A", "A true friend tells you the hard thing to your face.", "定义（定语从句）"],
+    ["B", "And still sits with you after that.", "补一句，成对好背"],
+    ["A", "Right. And have your standards changed since college?", "转 Q3（原话）"],
+    ["B", "Yes. In high school I chose friends for fun.", "Q3：高中看“好玩”"],
+    ["A", "Sorry, did you say for fun?", "没听清确认"],
+    ["B", "For fun. Now I look at shared direction.", "现在看“方向”"],
+    ["A", "What made you change?", "追问原因"],
+    ["B", "A big fight with my best friend in my first term.", "原因：大一吵架"],
+    ["A", "And what happened?", "追问结果"],
+    ["B", "We talked for two hours, and stayed friends.", "结果：聊了两小时"],
+    ["A", "Mine changed too. I am more tolerant of differences.", "A 的变化：更包容"],
+    ["B", "Wider on the surface, firmer at the bottom.", "金句（对称好背）"],
+    ["A", "If I had judged my lab partner by his habits, I would have missed a good friend.", "If 虚拟（语法分）"],
+    ["B", "A friend in need is a friend indeed.", "谚语（加分）"],
+    ["A", "So virtue is the floor of friendship.", "收束：美德是底线"],
+    ["B", "With room for two different people. That’s about it from us.", "收束全组"]
+  ],
+  marks:"追问 <b>6</b> · 澄清 <b>2</b> · 附和 <b>2</b> · 抢话 <b>0–1</b>（可选）　｜　加分：If 虚拟、定语从句、谚语　｜　三问均以考试原话点题并正面回答",
+  vocab:[["virtue", "美德"], ["loyalty", "忠诚"], ["quality", "品质"], ["rudeness", "无礼"], ["courage", "勇气"], ["tolerant", "包容的"], ["direction", "方向"], ["in private", "私下"]]
+}
+];
+
+const EXTRA = [
+{unit:'U1-1　College Life', sets:[
+ {name:'备用 1｜晨跑＋食堂调研', lines:[
+  ['A','I run two kilometres before the first class. Nobody grades it, but it sets the day.'],
+  ['B','Sorry, do you mean the running itself makes college rewarding?'],
+  ['A','Not the running. The showing up. Once I show up daily, the rest gets easier.'],
+  ['B','Fair enough. Mine was the canteen survey: forty strangers, one form, a lot of patience.']]},
+ {name:'备用 2｜兼职发传单＋志愿岗', lines:[
+  ['A','I handed out flyers for a part-time job last term. People walked past all afternoon.'],
+  ['B','And what did that teach you that a lecture could not?'],
+  ['A','That I can keep going when nobody is listening. It is a habit, not a story.'],
+  ['B','Right, exactly. Mine was the weekend shift at the old folks home, teaching phones twice.']]}
+]},
+{unit:'U2-1　Parents’ Love', sets:[
+ {name:'备用 1｜生活费记账＋家庭聚会缺席', lines:[
+  ['A','I skipped a family dinner to finish a project. I gave them the facts, not an excuse.'],
+  ['B','Sorry, do you mean you told them the deadline instead of saying the party was boring?'],
+  ['A','Exactly. They were not happy, but nobody was guessing behind my back.'],
+  ['B','Fair enough. On money, I show them where the allowance goes, so worry has nothing to feed on.']]},
+ {name:'备用 2｜手机报平安＋边界', lines:[
+  ['A','One message a day. Alive, ate, going to the lab. It is a low bar, but it built trust.'],
+  ['B','Hang on — sorry to cut in, but does a three-word message really count as a talk?'],
+  ['A','Not as a talk. As a floor. Trust first, then the longer talk on Sunday.'],
+  ['B','I see your point. In my family we set boundaries: advice yes, decisions mine.']]}
+]},
+{unit:'U4-1　Social Media', sets:[
+ {name:'备用 1｜论坛同好＋线上吵架', lines:[
+  ['B','For a rare interest, forums are gold. I found ten people who shoot on old cameras.'],
+  ['A','Sorry, do you mean the forum taught you more than the short-video comments?'],
+  ['B','Much more. Comments are noise; a forum keeps a thread for weeks.'],
+  ['A','I see your point, but I lost a friendship in a group chat over one misread sentence.']]},
+ {name:'备用 2｜宿舍断网＋睡前习惯', lines:[
+  ['A','We set a dorm rule: no phones at the dinner table. First week, everyone cheated.'],
+  ['B','Hang on — sorry to cut in, but did the rule actually change anything?'],
+  ['A','After a few days, talk got easier. You hear the tone, you watch the reaction.'],
+  ['B','Fair enough. I charge mine outside the bedroom now, and I fall asleep faster.']]}
+]},
+{unit:'U5-1　Friendship', sets:[
+ {name:'备用 1｜比赛队友改代码到十点', lines:[
+  ['A','Our contest team nearly broke down last month. One teammate stayed until ten, checking code line by line.'],
+  ['B','Sorry, do you mean it was not his part of the work?'],
+  ['A','Not his part. He stayed anyway. That is the person I trust now.'],
+  ['B','Not only did you finish the project, but you also became closer friends.']]},
+ {name:'备用 2｜高中好友自然断联', lines:[
+  ['B','After the gaokao, close friends slowly stopped talking. We went to different cities.'],
+  ['A','Hang on — sorry to cut in, do you mean they let you down, or you just grew apart?'],
+  ['B','Mostly grew apart. I learned to accept differences instead of forcing old closeness.'],
+  ['A','And the ones left are those who can tell you that you are wrong, and still sit with you.']]}
+]}
+];
+
+const APPX_A = [
+ {k:'A1', t:'追问细节（往下挖一层）', items:[
+  ['Could you say a bit more about that?','让对方展开'],
+  ['What exactly do you mean by 【that】?','抓对方用过的词'],
+  ['Can you give me an example?','从观点追到事例'],
+  ['How did you actually do that?','从态度追到做法'],
+  ['So what happened next?','让故事往前走'],
+  ['What made you change your mind?','追变化']]},
+ {k:'A2', t:'澄清与确认（听不懂时的体面说法）', items:[
+  ['Sorry, could you say that again?','整句没听清'],
+  ['Sorry, I didn’t catch the last word.','只丢一个词'],
+  ['Do you mean 【…】?','复述理解请确认'],
+  ['Are you talking about 【A】 or 【B】?','二选一确认'],
+  ['So if I understand you right, you’re saying 【…】.','整段确认'],
+  ['Wait, I lost you at 【the salary part】.','诚实说断在哪']]},
+ {k:'A3', t:'接话与转移（接得住，也推得动）', items:[
+  ['That’s a good point, and it makes me think of 【…】.','接住＋推进'],
+  ['Right, exactly. And what’s more, 【…】.','附和＋补充'],
+  ['I see your point, but I’d say 【…】.','半同意＋转折'],
+  ['Sorry to cut in, but 【…】.','礼貌抢话'],
+  ['Going back to what you said about 【…】.','把话题拉回来'],
+  ['We’re running out of time — shall I sum up?','收束＋交棒']]},
+ {k:'A4', t:'总结与收束（最后 20 秒）', items:[
+  ['So, to sum up what we said: 【…】.','一句话总结双方'],
+  ['What we agree on is 【…】; where we differ is 【…】.','讲清共识与分歧'],
+  ['I think we’ve covered both parts.','收束信号'],
+  ['Let me put it in one sentence: 【…】.','压成一句'],
+  ['My short answer is 【…】 — what about yours?','总结＋回抛'],
+  ['That’s about it from us.','自然停住']]}
+];
+
+const APPX_B = {
+  b1:['低声把题念一遍，抓住两个关键词（mental health / replace；virtue / qualities）——念出声是把 10 秒思考时间合法化。',
+      '把题拆成两半说给对方：So the question is really two things: how it affects us, and whether it can replace anything.',
+      '当场分工：Do you want to take the first part? I’ll take the second and then we can swap. 这一句直接拿分。'],
+  b2:[['Okay, so the question is whether 【…】.','复述题目'],
+      ['That’s a big question. Let me start with what I’ve seen myself.','拉到自己身上'],
+      ['I can only speak for myself, but 【…】.','免责式开场'],
+      ['I think there are two sides, and I’m more on the 【…】 side.','先给立场'],
+      ['Honestly, I hadn’t thought about it before, but 【…】.','示弱反而安全'],
+      ['Before we start — which part do you want to take?','分工拿分']],
+  b3:[['承认','I’m not sure I have a strong view on this.'],
+      ['缩小','But one thing I have noticed is 【…】. 收到你熟悉的一小块。'],
+      ['举例','时间 + 地点 + 人，三句话说清（上周、宿舍、室友）。'],
+      ['回抛','Have you seen the same thing? 话头交出去，你又有时间想。']],
+  b5:[['U1','College is rewarding in two ways: what you study, and who you become.','大学生活'],
+      ['U2','My answer starts with one small habit: a fixed call.','亲情'],
+      ['U4','Social media is neither good nor bad by itself; the use decides.','社交媒体'],
+      ['U5','Virtue is the floor of a friendship, not the whole house.','友谊']],
+  b4:['不要沉默超过 3 秒。宁可说 Well, let me think for a second.',
+      '不要说完 I don’t know 就停，补一句 but from what I’ve seen…',
+      '不要用中文解释，换 the thing that… / the place where… 绕过去。']
+};
+
+const APPX_C = [
+ {k:'Fluency &amp; Coherence', zh:'流利与连贯', pts:[
+  '每人 3–4 个“块”，每块三句：观点＋例子＋回抛；结构清楚比词漂亮重要。',
+  '卡住用 Well… / I mean… / The thing is… 拖住；断三秒比说错一句扣得多。',
+  '连接词缝起来：so / but then / that’s why，每块至少一个。']},
+ {k:'Lexical Resource', zh:'词汇', pts:[
+  '每单元背 6–8 个单元词，用出 5 个就够；宁可五个用对，不要十个用错。',
+  '备 3 个“自己的例子”词块（社团、宿舍、期末周），四个话题都能复用。',
+  '不会的词换说法：the thing that helps you calm down 比硬想 meditation 安全。']},
+ {k:'Grammar', zh:'语法', pts:[
+  '主动塞三个：一个 who / that 定语从句，一个 even though 状语从句，一个 If I were you 虚拟。',
+  '时态稳住：讲经历用过去时，讲观点用现在时，别在一句里跳。',
+  '说错立刻重说 Sorry, I mean…——自我修正算流利度，硬撑不改才扣分。']},
+ {k:'Pronunciation', zh:'语音', pts:[
+  '可懂度优先：语速慢一成，句尾别吞音，词别黏在一起。',
+  '每句挑一个关键词重读，其余放轻；每词一样重反而听不清。',
+  '不会读的词换成会读的，【　】里的替换词就是为这一步准备的。']},
+ {k:'Interaction', zh:'互动', pts:[
+  '每题至少问对方 2 个问题，其中一个是追问细节；只答不问最多 1 分。',
+  '每 30 秒给一个反应：Right. / Really? / That’s interesting.——光点头不算。',
+  '全程至少澄清一次、抢一次话头（Sorry to cut in, but…）——这是 1 分和 2 分的分水岭。']}
+];
+
+const WORDS = [
+ ['U1　College Life',[['rewarding','值得的、有收获的'],['elective','选修课'],['transcript','成绩单'],['contest','竞赛、比赛'],['patience','耐心'],['solid','扎实的'],['freshman','大一新生'],['harvest','收获'],['habit','习惯']]],
+ ['U2　Parents’ Love',[['bond','纽带、亲近感'],['allowance','生活费'],['boundary','边界、界限'],['obey','顺从'],['surrender','让步、放弃'],['tuition','学费'],['deserve','值得、应得'],['quarrel','争吵'],['judgment','评判']]],
+ ['U4　Social Media',[['scroll','刷屏'],['pop-up','弹窗'],['wired','神经紧绷的'],['mood','情绪'],['supplement','补充（物）'],['tone','语气'],['frown','皱眉'],['attention','注意力'],['doable','做得到的'],['meme','网络梗图'],['downside','坏处']]],
+ ['U5　Friendship',[['virtue','美德、品性'],['loyalty','忠诚'],['quality','品质'],['openness','坦率'],['tolerate','容忍'],['rudeness','无礼'],['standard','标准'],['cling','抓住不放（clung 为过去式）']]]
+];
+
+const CHEAT = [
+ {code:'U1', en:'College Life', nq:'两问', items:[
+  '<b>① 怎么过得值</b>：一学期一个项目——一门选修、一次比赛、一段固定学习时间；换课不加课。',
+  '<b>② 学位还是自我</b>：说中间立场，学位开门、经历告诉你是谁。'],
+  eg:'例子：比赛首轮出局（305 教室）、食堂问卷 40 人、晨跑 2 公里。'},
+ {code:'U2', en:'Parents’ Love', nq:'两问', items:[
+  '<b>① 和谐</b>：固定电话（周日晚 20 分钟）、先问他们再报自己、每天一条小消息报平安。',
+  '<b>② 听话还是坦白</b>：坦白，但选地点——散步不在饭桌，一次只谈一件事。'],
+  eg:'例子：想转专业（父母要金融）、生活费记账、缺席家庭聚会。'},
+ {code:'U4', en:'Social Media', nq:'两问', items:[
+  '<b>① 心理健康</b>：看别人最好的时刻 → 自我比较；算法喂同类内容；睡前刷到两点影响作息与情绪。',
+  '<b>② 不能替代</b>：语气、停顿、表情传不过去；线上吵架成本更高；它是补充不是替代。'],
+  eg:'动作：关一个 App 弹窗、手机放桌上充电、一天一顿饭不带手机。'},
+ {code:'U5', en:'Friendship', nq:'三问', items:[
+  '<b>① 友其德</b>：不因玩笑交友，因其品行；守信是底线。',
+  '<b>② 品质</b>：诚实 + 可靠 + 勇气（当面说难听的话，仍陪着你）。',
+  '<b>③ 标准变化</b>：更宽也更严——容忍差异变多，容忍谎言变少。'],
+  eg:'例子：室友手抄笔记、队友改代码到十点、高中好友自然断联。'}
+];
+
+/* ================== 渲染 ================== */
+const $ = s => document.querySelector(s);
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+
+const NAV = [
+ ['home','首页'],['u1','U1'],['u2','U2'],['u4','U4'],['u5','U5'],
+ ['extra','备用例子'],['appendix','附录'],['words','词表'],['log','排练'],['cheat','速查']
+];
+
+const TOC = [
+ ['home','总览','三分钟时间轴 · 目录 · 用法',''],
+ ['u1','U1-1　College Life','大学生活：怎么过得值 · 320 词 / 2:40','U1'],
+ ['u2','U2-1　Parents’ Love','亲情：和谐与坦诚 · 315 词 / 2:38','U2'],
+ ['u4','U4-1　Social Media','社交媒体：心理与人际 · 323 词 / 2:42','U4'],
+ ['u5','U5-1　Friendship','友谊：友其德 · 三问 · 297 词 / 2:28','U5'],
+ ['extra','备用例子库','每单元两套可替换例子','例'],
+ ['appendix','附录 A–C','互动功能句 · 应急开场 · 评分要点','A'],
+ ['words','附录 D　词表','按单元查，可遮释义自测','D'],
+ ['log','附录 E　排练记录','一天一次，只改一个动作','E'],
+ ['cheat','考前一页速查','进考场前只看这一页','★']
+];
+
+function renderNav(route){
+  const nav = $('#nav'); nav.innerHTML = '';
+  NAV.forEach(([r,t]) => {
+    const b = el(`<button class="chip"><span>${t}</span></button>`);
+    if(r === route) b.setAttribute('aria-current','true');
+    b.onclick = () => go(r);
+    nav.appendChild(b);
+  });
+}
+
+function renderToc(){
+  $('#toc').innerHTML = TOC.map(([r,n,d,c]) => `
+    <li><a href="#${r}" data-route="${r}">
+      <span class="code">${c || '·'}</span>
+      <span class="nm"><b>${n}</b><span>${d}</span></span>
+      <span class="arw">›</span>
+    </a></li>`).join('');
+  $('#toc').querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.route); });
+}
+
+function unitSection(u, idx){
+  const qs = TQ[u.id].map((q,i) => `<div class="q"><div class="qn">Q${i+1}</div><div class="qt en">${q}</div></div>`).join('');
+  const sk = u.sk.map(([t,w,d]) => `<div class="row"><div class="c1">${t}<span>${w}</span></div><div class="c2">${d}</div></div>`).join('');
+  const dlg = u.script.map(([sp,txt,zh]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say en">${txt}${zh ? `<div class="zh">${zh}</div>` : ''}</div></div>`).join('');
+  const vocab = u.vocab.map(([w,z]) => `<span class="wd"><b class="en">${w}</b><span>${z}</span></span>`).join('');
+  const prev = UNITS[idx-1], next = UNITS[idx+1];
+  return `
+  <div class="card">
+    <div class="metas" style="margin:0 0 8px">
+      <span class="meta"><b>${u.code}</b></span>
+      <span class="meta"><b>${u.words}</b> 词</span>
+      <span class="meta">约 <b>${u.dur}</b></span>
+      <span class="meta">120 词 / 分</span>
+    </div>
+    <h1 class="h1 en" style="margin-bottom:2px">${u.en}</h1>
+    <p class="muted" style="margin:0 0 4px">${u.zh}</p>
+    <div class="btnrow" style="margin:12px 0 0">
+      <button class="btn primary" data-act="timer"><span>计时 3:00</span></button>
+      <button class="btn" data-act="speak"><span>朗读取全文</span></button>
+      <button class="btn" data-act="done"><span>${doneSet.includes(u.id) ? '✓ 已练过' : '标记已练'}</span></button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>题目</span></h2>
+    ${qs}
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>覆盖核对</span><span class="badge">考试要求里的每一问</span></h2>
+    ${u.cover.map(([q,a]) => `<div class="cov"><div class="cq en">${q}</div><div class="ca">${a}</div></div>`).join('')}
+  </div>
+
+  <div class="card">
+    <h2 class="h2"><i class="bar"></i><span>骨架卡</span><span class="badge">考前一天只看这张</span></h2>
+    <div class="sk">${sk}</div>
+  </div>
+
+  <details open>
+    <summary><span class="tag">好背稿</span><span class="tt">逐句短稿（英文＋中文提示，可点上方朗读）</span><span class="cx">›</span></summary>
+    <div class="dbody"><div class="dlg">${dlg}</div></div>
+  </details>
+
+  <div class="card">
+    <div class="marks">${u.marks}</div>
+    <div class="h3" style="margin:14px 0 8px">单元词</div>
+    <div class="words">${vocab}</div>
+  </div>
+
+  <div class="pager">
+    <button class="btn" data-go="${prev ? prev.id : 'home'}"><span class="lab">上一页</span><span class="nm">${prev ? prev.code + ' ' + prev.en : '首页'}</span></button>
+    <button class="btn" data-go="${next ? next.id : 'extra'}"><span class="lab">下一页</span><span class="nm">${next ? next.code + ' ' + next.en : '备用例子'}</span></button>
+  </div>`;
+}
+
+function renderUnit(route){
+  const idx = UNITS.findIndex(u => u.id === route);
+  const u = UNITS[idx];
+  const v = $('#v-unit');
+  v.innerHTML = unitSection(u, idx);
+  v.querySelector('[data-act="timer"]').onclick = openTimer;
+  v.querySelector('[data-act="done"]').onclick = e => {
+    doneSet.includes(u.id) ? doneSet.splice(doneSet.indexOf(u.id),1) : doneSet.push(u.id);
+    localStorage.setItem('oral2.done', JSON.stringify(doneSet));
+    e.currentTarget.querySelector('span').textContent = doneSet.includes(u.id) ? '✓ 已练过' : '标记已练';
+  };
+  const sp = v.querySelector('[data-act="speak"]');
+  if(!('speechSynthesis' in window)){ sp.style.display = 'none'; }
+  else sp.onclick = () => speakUnit(u, sp);
+  v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+}
+
+function speakUnit(u, btn){
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  if(btn.dataset.on === '1'){ btn.dataset.on='0'; btn.querySelector('span').textContent='朗读取全文'; return; }
+  btn.dataset.on='1'; btn.querySelector('span').textContent='停止朗读';
+  const lines = u.script.map(s => s[1]);
+  let i = 0;
+  const next = () => {
+    if(i >= lines.length || btn.dataset.on !== '1'){ btn.dataset.on='0'; btn.querySelector('span').textContent='朗读取全文'; return; }
+    const utt = new SpeechSynthesisUtterance(lines[i++]);
+    utt.lang = 'en-US'; utt.rate = 0.95;
+    utt.onend = next;
+    synth.speak(utt);
+  };
+  next();
+}
+
+function renderExtra(){
+  $('#extraList').innerHTML = EXTRA.map(g => `
+    <div class="card tight">
+      <div class="h3">${g.unit}</div>
+      ${g.sets.map(s => `
+        <details>
+          <summary><span class="tag">换</span><span class="tt">${s.name}</span><span class="cx">›</span></summary>
+          <div class="dbody"><div class="dlg">${s.lines.map(([sp,t]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say en">${t}</div></div>`).join('')}</div></div>
+        </details>`).join('')}
+    </div>`).join('');
+}
+
+function renderAppendix(){
+  const a = APPX_A.map(g => `
+    <details>
+      <summary><span class="tag">${g.k}</span><span class="tt">${g.t}</span><span class="cx">›</span></summary>
+      <div class="dbody">${g.items.map(([en,zh]) => `<div class="sent"><div class="s1 en">${en}</div><div class="s2">${zh}</div></div>`).join('')}</div>
+    </details>`).join('');
+
+  const b = `
+    <details>
+      <summary><span class="tag">B1</span><span class="tt">前 30 秒：拆题 + 分工</span><span class="cx">›</span></summary>
+      <div class="dbody">${APPX_B.b1.map((t,i) => `<div class="sent"><div class="s1"><b>${i+1}.</b> ${t}</div></div>`).join('')}</div>
+    </details>
+    <details>
+      <summary><span class="tag">B2</span><span class="tt">六句万能开场</span><span class="cx">›</span></summary>
+      <div class="dbody">${APPX_B.b2.map(([en,zh]) => `<div class="sent"><div class="s1 en">${en}</div><div class="s2">${zh}</div></div>`).join('')}</div>
+    </details>
+    <details>
+      <summary><span class="tag">B3</span><span class="tt">真的没话说时的四步续命</span><span class="cx">›</span></summary>
+      <div class="dbody">${APPX_B.b3.map(([k,t]) => `<div class="sent"><div class="s1"><b>${k}</b>　${t}</div></div>`).join('')}</div>
+    </details>
+    <details>
+      <summary><span class="tag">B5</span><span class="tt">四道题的第一句（照读也行，只读这一句）</span><span class="cx">›</span></summary>
+      <div class="dbody">${APPX_B.b5.map(([c,en,zh]) => `<div class="sent"><div class="s2"><b>${c}</b>　${zh}</div><div class="s1 en">${en}</div></div>`).join('')}</div>
+    </details>
+    <details>
+      <summary><span class="tag">B4</span><span class="tt">三条硬禁忌</span><span class="cx">›</span></summary>
+      <div class="dbody">${APPX_B.b4.map((t,i) => `<div class="sent"><div class="s1"><b>${i+1}.</b> ${t}</div></div>`).join('')}</div>
+    </details>`;
+
+  const c = `
+    ${APPX_C.map(g => `
+      <details>
+        <summary><span class="tag">2 分</span><span class="tt">${g.k}　<span style="font-size:13.5px;color:var(--muted)">${g.zh}</span></span><span class="cx">›</span></summary>
+        <div class="dbody">${g.pts.map(t => `<div class="sent"><div class="s1">${t}</div></div>`).join('')}</div>
+      </details>`).join('')}
+    <div class="card">
+      <h2 class="h2"><i class="bar"></i><span>最后 20 秒怎么收</span></h2>
+      <p class="en" style="margin:0 0 .7em">Okay, I think we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</p>
+      <p class="muted" style="margin:0">一句总结自己、一句带上对方，然后自然停住；不要用 In conclusion，也不要突然安静下来等老师喊停。</p>
+    </div>`;
+
+  $('#appendixList').innerHTML = `
+    <div class="card tight"><div class="h3">附录 A　互动功能句（Interaction 的得分点）</div>${a}</div>
+    <div class="card tight"><div class="h3">附录 B　抽到陌生话题的应急开场</div>
+      <p class="muted" style="margin:0 0 10px">前 30 秒比后面两分半更影响印象分。这三步不是“想内容”，是把题变成能答的样子。</p>${b}</div>
+    <div class="card tight"><div class="h3">附录 C　五项评分要点：各 2 分</div>
+      <p class="muted" style="margin:0 0 10px">每条都是考场上“当场能做出来”的动作，不是“要努力”的目标。</p>${c}</div>`;
+}
+
+function renderWords(){
+  $('#wordList').innerHTML = WORDS.map(([u,list]) => `
+    <div class="card tight">
+      <div class="h3">${u}</div>
+      <div class="words">${list.map(([w,z]) => `<span class="wd"><b class="en">${w}</b><span class="mean">${z}</span></span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function renderCheat(){
+  $('#cheatList').innerHTML = CHEAT.map(c => `
+    <div class="cheat">
+      <div class="head"><span class="code">${c.code}</span><span class="nm en">${c.en}</span><span class="nq">${c.nq}</span></div>
+      <ol>${c.items.map(t => `<li>${t}</li>`).join('')}</ol>
+      <div class="eg">${c.eg}</div>
+    </div>`).join('') + `
+    <div class="card">
+      <h2 class="h2"><i class="bar"></i><span>三句顶用的</span></h2>
+      <div class="sent"><div class="s2">分工</div><div class="s1 en">Two parts. Which one do you want — the first or the second?</div></div>
+      <div class="sent"><div class="s2">抢话 / 澄清</div><div class="s1 en">Sorry to cut in, but 【…】.　／　Sorry, do you mean 【…】?</div></div>
+      <div class="sent"><div class="s2">收束</div><div class="s1 en">Okay, we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</div></div>
+    </div>
+    <div class="card">
+      <h2 class="h2"><i class="bar"></i><span>三条禁忌</span></h2>
+      <p style="margin:0">沉默不超过 3 秒（用 Well, let me think for a second. 顶住）· 不说 I don’t know 就停（补 but from what I’ve seen…）· 不用中文解释（换 the thing that…）</p>
+    </div>`;
+}
+
+/* ================== 路由 ================== */
+const VIEWS = ['home','u1','u2','u4','u5','extra','appendix','words','log','cheat'];
+let doneSet = JSON.parse(localStorage.getItem('oral2.done') || '[]');
+
+const UNITIDS = ['u1','u2','u4','u5'];
+function go(route){
+  if(!VIEWS.includes(route)) route = 'home';
+  const isUnit = UNITIDS.includes(route);
+  VIEWS.forEach(r => {
+    if(UNITIDS.includes(r)) return;
+    const s = document.getElementById('v-' + r);
+    if(s) s.classList.toggle('on', r === route);
+  });
+  document.getElementById('v-unit').classList.toggle('on', isUnit);
+  if(isUnit) renderUnit(route);
+  renderNav(route);
+  location.hash = route;
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+window.addEventListener('hashchange', () => {
+  const r = location.hash.replace('#','') || 'home';
+  if(r !== current) go(r);
+});
+let current = location.hash.replace('#','') || 'home';
+
+/* ================== 计时器 ================== */
+const PHASES = [
+ [165,'点「开始」，按 0:00 的一句话分工'],
+ [105,'0:00–0:15　拆题＋分工，把题读成两半'],
+ [45,'0:15–1:15　第一问：观点＋一个自己的例子'],
+ [15,'1:15–2:15　第二问：先接住对方，再给自己理由'],
+ [0,'2:15–2:45　追问一个细节＋澄清一次＋抢一次话'],
+ [-1,'2:45–3:00　一句收束，自然停']
+];
+let left = 180, timerId = null, running = false;
+
+function phaseOf(v){
+  for(let i=0;i<PHASES.length;i++){ if(v > PHASES[i][0]) return i; }
+  return PHASES.length-1;
+}
+function fmt(s){ const m = Math.floor(s/60), q = s%60; return m + ':' + String(q).padStart(2,'0'); }
+function paint(){
+  const t = fmt(left);
+  $('#fabT').textContent = t;
+  $('#tnum').textContent = t;
+  $('#tnum').classList.toggle('warn', left <= 15);
+  $('#tprog').style.width = ((180-left)/180*100) + '%';
+  $('#tphase').textContent = PHASES[phaseOf(left)][1];
+}
+function tick(){
+  const before = phaseOf(left);
+  left--;
+  if(left <= 0){ left = 0; stop(); if(navigator.vibrate) navigator.vibrate([80,60,80]); }
+  const after = phaseOf(left);
+  if(after !== before && left > 0 && navigator.vibrate) navigator.vibrate(30);
+  paint();
+}
+function start(){ if(running) return; running = true; $('#tStart').textContent = '暂停'; timerId = setInterval(tick,1000); }
+function stop(){ running = false; clearInterval(timerId); timerId = null; $('#tStart').textContent = left === 0 ? '再来一次' : '继续'; }
+function reset(){ stop(); left = 180; paint(); $('#tStart').textContent = '开始'; }
+function openTimer(){ $('#sheet').classList.add('on'); paint(); }
+$('#fab').onclick = openTimer;
+$('#tStart').onclick = () => { if(left === 0){ reset(); start(); return; } running ? stop() : start(); };
+$('#tReset').onclick = reset;
+$('#tClose').onclick = () => $('#sheet').classList.remove('on');
+$('#sheet').querySelector('.mask').onclick = () => $('#sheet').classList.remove('on');
+
+/* ================== 字号 / 主题 ================== */
+const FSS = [16,17,18.5,20];
+let fsi = Number(localStorage.getItem('oral2.fs') || 1);
+function applyFS(){ document.documentElement.style.setProperty('--fs', FSS[fsi] + 'px'); localStorage.setItem('oral2.fs', fsi); }
+$('#fsBtn').onclick = () => { fsi = (fsi+1) % FSS.length; applyFS(); };
+
+const TH = ['light','dark'];
+let thi = Number(localStorage.getItem('oral2.th') || 0);
+function applyTH(){
+  document.documentElement.setAttribute('data-theme', TH[thi]);
+  $('#thBtn').textContent = thi ? '☀' : '☾';
+  document.querySelector('meta[name=theme-color]').setAttribute('content', thi ? '#16150f' : '#f7f4ee');
+  localStorage.setItem('oral2.th', thi);
+}
+$('#thBtn').onclick = () => { thi = 1 - thi; applyTH(); };
+
+/* ================== 词表遮罩 ================== */
+let blurOn = false;
+$('#blurBtn').onclick = () => {
+  blurOn = !blurOn;
+  $('#blurBtn').textContent = blurOn ? '显示全部释义' : '遮住释义自测';
+  document.querySelectorAll('.mean').forEach(m => {
+    if(blurOn){ m.classList.add('blur'); m.classList.remove('show'); }
+    else { m.classList.remove('blur'); }
+  });
+};
+document.addEventListener('click', e => {
+  const m = e.target.closest('.mean.blur');
+  if(m) m.classList.toggle('show');
+});
+
+/* ================== 排练记录 ================== */
+const LK = 'oral2.logs.v1';
+function getLogs(){ try{ return JSON.parse(localStorage.getItem(LK) || '[]'); }catch(e){ return []; } }
+function saveLogs(a){ localStorage.setItem(LK, JSON.stringify(a)); }
+function renderLogs(){
+  const a = getLogs();
+  const box = $('#logList');
+  if(!a.length){ box.innerHTML = '<p class="muted" style="margin:0">还没有记录。练完一次就记一行，五次以内就能看出该改哪一件事。</p>'; return; }
+  box.innerHTML = a.map((x,i) => `
+    <div class="logitem">
+      <div class="lt">
+        <span class="d">${x.date || ''}</span>
+        <span class="t">${x.topic || ''}</span>
+        <span class="u">${x.time || ''}</span>
+        <span class="x" data-del="${i}">删除</span>
+      </div>
+      ${x.stuck ? `<div class="k">卡住：${x.stuck}</div>` : ''}
+      ${x.fix ? `<div class="k">下次改：<b>${x.fix}</b></div>` : ''}
+    </div>`).join('');
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const arr = getLogs(); arr.splice(Number(b.dataset.del),1); saveLogs(arr); renderLogs();
+  });
+}
+$('#saveLog').onclick = () => {
+  const arr = getLogs();
+  arr.unshift({
+    date: $('#f-date').value || new Date().toISOString().slice(0,10),
+    topic: $('#f-topic').value,
+    time: $('#f-time').value.trim(),
+    stuck: $('#f-stuck').value.trim(),
+    fix: $('#f-fix').value.trim()
+  });
+  saveLogs(arr); renderLogs();
+  $('#f-time').value=''; $('#f-stuck').value=''; $('#f-fix').value='';
+  $('#saveLog').textContent = '已保存 ✓';
+  setTimeout(() => $('#saveLog').textContent = '保存这次', 1200);
+};
+$('#clearLog').onclick = () => {
+  if(!getLogs().length) return;
+  if(confirm('清空全部排练记录？')){ saveLogs([]); renderLogs(); }
+};
+
+/* ================== 初始化 ================== */
+applyFS(); applyTH();
+renderToc(); renderExtra(); renderAppendix(); renderWords(); renderCheat(); renderLogs();
+$('#f-date').value = new Date().toISOString().slice(0,10);
+go(VIEWS.includes(current) ? current : 'home');
+</script>
+</body>
+</html>
