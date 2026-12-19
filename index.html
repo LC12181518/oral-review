@@ -216,6 +216,30 @@ details[open]>summary{border-bottom:1px solid var(--line)}
 .cov:first-child{padding-top:0}
 .cov .cq{font-weight:700;font-size:14.5px;line-height:1.55}
 .cov .ca{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+
+/* ===== 逐句朗读书写 ===== */
+.tr{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  font-size:14.5px;line-height:1.62;color:var(--ink-2);margin-top:6px;padding-left:9px;letter-spacing:.01em;
+  border-left:2px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.turn.b .tr{border-left-color:color-mix(in srgb,var(--teal) 34%,transparent)}
+.turn .say .zh{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:12px;line-height:1.5;color:var(--muted);margin-top:4px;font-weight:500;letter-spacing:0}
+.q .tr{margin-top:5px}
+.sent .tr{margin-top:5px}
+.hint{display:inline-block;font-size:11.5px;color:var(--muted);border:1px solid var(--line);background:var(--bg);
+  border-radius:4px;padding:0 5px;margin-left:7px;vertical-align:1px;white-space:nowrap}
+.spk{cursor:pointer;-webkit-user-select:none;user-select:none}
+.spk::after{content:"🔊";font-size:12px;opacity:.38;margin-left:6px;vertical-align:1px;font-family:sans-serif}
+.say .spk,.sent .s1.spk,.q .qt.spk,.card p.spk{position:relative;padding-right:24px}
+.say .spk::after,.sent .s1.spk::after,.q .qt.spk::after,.card p.spk::after{position:absolute;right:2px;top:5px;margin:0}
+.wd .spk::after{position:static;margin-left:3px}
+.spk.speaking{background:var(--accent-soft);border-radius:6px;box-shadow:0 0 0 3px var(--accent-soft)}
+.spk.speaking::after{opacity:1}
+.wd .spk::after{font-size:11px;margin-left:3px}
+.spktip{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);
+  background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 15px;z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.spktip.on{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -267,11 +291,11 @@ details[open]>summary{border-bottom:1px solid var(--line)}
 
   <div class="card">
     <h2 class="h2"><i class="bar"></i><span>怎么用（好背版）</span></h2>
-    <p style="margin:0 0 .7em"><b>为什么好背</b>：四篇共用同一套骨架（拆题 → 观点＋例子 → 让步转折 → 追问 → 收束）和同一批衔接词（Right, exactly. / Fair enough. / Sorry, do you mean…? / Sorry to cut in, but…）。背会一篇的开头结尾，四篇都能用。每句都拆成 ≤ 15 词的短句，中文提示在英文下面，先懂再背。</p>
+    <p style="margin:0 0 .7em"><b>为什么好背</b>：四篇共用同一套骨架（拆题 → 观点＋例子 → 让步转折 → 追问 → 收束）和同一批衔接词（Right, exactly. / Fair enough. / Sorry, do you mean…? / Sorry to cut in, but…）。背会一篇的开头结尾，四篇都能用。每句都拆成 ≤ 15 词的短句，英文下面紧跟中文译文，先懂再背。<b>点任意一句英文就会朗读</b>（再点一次停），跟读几遍最省力。</p>
     <p style="margin:0 0 .7em"><b>考前一天</b>：只看四张骨架卡，按“中文提示 → 英文短句”过一遍；每个例子只记 3 个关键词（如 U1：电影社 / 305 教室 / 倒排 deadline）。</p>
     <p style="margin:0 0 .7em"><b>进场前 5 分钟</b>：抽到题先看该单元骨架卡，双方 15 秒内定分工，再各自说第一句。</p>
     <p style="margin:0 0 .7em"><b>考场</b>：句子短，语速放慢、句间留半拍，约 2:30–2:45，不超过 3 分钟。忘词就用附录 A 的功能句顶住——说这些句子本身也在得分。</p>
-    <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」听读音。</p>
+    <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」整篇连读，也可以点某一句单独听。</p>
   </div>
 </section>
 
@@ -379,15 +403,15 @@ details[open]>summary{border-bottom:1px solid var(--line)}
 <script>
 /* ================== 数据 ================== */
 const TQ = {
-  u1:['What can students do to make their college experience more rewarding?',
-      'Some students say college is primarily about getting a degree and a good job. Others say it is about finding out who you are. Which view is closer to yours, and why?'],
-  u2:['What can young people do to build a harmonious relationship with their parents?',
-      'Some people believe that loving your parents means obeying them. Others believe it means being honest with them, even when you disagree. What is your opinion?'],
-  u4:['How does the rise of social media affect people’s mental health?',
-      'Do you think online communication can ever fully replace face-to-face conversation? Why or why not?'],
-  u5:['There is an old Chinese saying: “Friendship with a man is friendship with his virtue.” How do you understand this?',
-      'What qualities do you value most in a friend?',
-      'Have your standards changed since you came to college?']
+  u1:[['What can students do to make their college experience more rewarding?', '学生可以怎样做，让大学生活更有收获？'],
+      ['Some students say college is primarily about getting a degree and a good job. Others say it is about finding out who you are. Which view is closer to yours, and why?', '有些学生说，大学主要是为了拿学位、找好工作。另一些人说，大学是为了弄清楚自己是谁。哪一种观点更接近你的想法？为什么？']],
+  u2:[['What can young people do to build a harmonious relationship with their parents?', '年轻人可以怎样做，来和父母建立和谐的关系？'],
+      ['Some people believe that loving your parents means obeying them. Others believe it means being honest with them, even when you disagree. What is your opinion?', '有人认为爱父母就是听他们的话。另一些人认为，爱父母是对他们坦诚，即使意见不一致。你的看法是什么？']],
+  u4:[['How does the rise of social media affect people’s mental health?', '社交媒体的兴起怎样影响人们的心理健康？'],
+      ['Do you think online communication can ever fully replace face-to-face conversation? Why or why not?', '你认为线上交流有可能完全取代面对面交谈吗？为什么能或为什么不能？']],
+  u5:[['There is an old Chinese saying: “Friendship with a man is friendship with his virtue.” How do you understand this?', '中国有句古话：“友也者，友其德也。”你怎样理解这句话？'],
+      ['What qualities do you value most in a friend?', '你最看重朋友身上的哪些品质？'],
+      ['Have your standards changed since you came to college?', '上大学以后，你交朋友的标准变了吗？']]
 };
 
 const UNITS = [
@@ -407,36 +431,36 @@ const UNITS = [
     ["Q2 学位/好工作 vs 认识自己，你站哪边？为什么？", "A：站学位——好成绩单打开好工作的第一道门；B：大学也是 finding who I am；最后合题：degree is the floor, trying is the rest"]
   ],
   script:[
-    ["A", "Ready? Two parts: how to make college rewarding, and degree or yourself. Which first?", "拆题＋分工（背开头这一句就够）"],
-    ["B", "Rewarding first. You start, and I’ll take the degree part.", "接题＋分工"],
-    ["A", "Okay. My answer is one thing a term: one elective, one contest.", "Q1 观点：一学期只加一件事"],
-    ["B", "Sorry, do you mean you add them on top of your classes?", "澄清（追问细节）"],
-    ["A", "No, I swap. I dropped a club before I joined the contest team.", "解释：是替换不是叠加"],
-    ["B", "Wait, which club did you drop?", "追问"],
-    ["A", "The film club. I liked it, but I never had time.", "具体：退了电影社"],
-    ["B", "Fair enough. I always say yes too much and lose my evenings.", "附和＋自嘲"],
-    ["A", "Right, exactly. Last term I joined three clubs and finished nothing.", "附和＋反例"],
-    ["B", "Hang on — sorry to cut in, but did the contest teach you anything?", "抢话＋追问"],
-    ["A", "It did. We lost in the first round, in room 305.", "具体例子：首轮出局"],
-    ["B", "And what did you learn from losing?", "再追问"],
-    ["A", "I learned to plan backwards from the deadline. That habit stays after college.", "收获＋定语从句"],
-    ["B", "That is a skill, not a story. So the loss was worth it?", "追问态度"],
-    ["A", "Yes. I still use that plan in my lab work.", "肯定＋现在还在用"],
-    ["B", "Good. Now, which view is closer to you: degree or yourself?", "Q2 点题（原话）"],
-    ["A", "The degree view, I think. A good transcript opens the door to a good job.", "Q2 立场＋理由：好工作"],
-    ["B", "Why do you think so?", "追问理由"],
-    ["A", "Because a degree is the first thing employers check.", "补一条理由"],
-    ["B", "I see your point, but college is also about finding who I am.", "让步＋另一派观点（原话）"],
-    ["A", "Fair enough. But without a degree, no door opens at all.", "退一步反驳"],
-    ["B", "True. So maybe we don’t really disagree.", "找共识"],
-    ["A", "Maybe not. The degree is the floor, and trying is the rest.", "金句收束（背这一句）"],
-    ["B", "What about a student with no clear dream?", "追问新情况"],
-    ["A", "Start with a degree, then try things. A plan can grow.", "给办法"],
-    ["B", "That sounds reasonable. I like the idea of small steps.", "附和"],
-    ["A", "If I had kept three clubs, I would have been exhausted.", "If 虚拟（语法分）"],
-    ["B", "Right. One thing a term is enough.", "回到主张"],
-    ["A", "So my short answer is: choose a little, and finish it.", "收束自己"],
-    ["B", "And the degree opens the door. That’s about it from us.", "收束全组"]
+    ["A", "Ready? Two parts: how to make college rewarding, and degree or yourself. Which first?", "准备好了吗？两个部分：怎样让大学生活更有收获，还有‘学位还是认识你自己’。先聊哪个？", "拆题＋分工（背开头这一句就够）"],
+    ["B", "Rewarding first. You start, and I’ll take the degree part.", "先聊‘有收获’。你先开始，学位那部分我来。", "接题＋分工"],
+    ["A", "Okay. My answer is one thing a term: one elective, one contest.", "好。我的答案是：一学期只做一件事——一门选修课、一次比赛。", "Q1 观点：一学期只加一件事"],
+    ["B", "Sorry, do you mean you add them on top of your classes?", "不好意思，你是说在正常课程之外再加上这些吗？", "澄清（追问细节）"],
+    ["A", "No, I swap. I dropped a club before I joined the contest team.", "不是，我是替换。加入比赛队之前，我退了一个社团。", "解释：是替换不是叠加"],
+    ["B", "Wait, which club did you drop?", "等等，你退了哪个社团？", "追问"],
+    ["A", "The film club. I liked it, but I never had time.", "电影社。我喜欢它，但一直没时间。", "具体：退了电影社"],
+    ["B", "Fair enough. I always say yes too much and lose my evenings.", "有道理。我总是什么都答应，结果把晚上都搭进去了。", "附和＋自嘲"],
+    ["A", "Right, exactly. This term I joined three clubs and finished nothing.", "对，就是这样。这学期我加了三个社团，结果一事无成。", "附和＋反例"],
+    ["B", "Hang on — sorry to cut in, but did the contest teach you anything?", "等等——抱歉打断一下，那场比赛教会了你什么吗？", "抢话＋追问"],
+    ["A", "It did. We lost in the first round, in room 305.", "教了。我们在 305 教室第一轮就输了。", "具体例子：首轮出局"],
+    ["B", "And what did you learn from losing?", "那你从失败中学到了什么？", "再追问"],
+    ["A", "I learned to plan backwards from the deadline. That habit stays after college.", "我学会了从截止日期倒着排计划。这个习惯大学毕业以后也会留着。", "收获＋定语从句"],
+    ["B", "That is a skill, not a story. So the loss was worth it?", "这是一项技能，不只是一个故事。那这次失败值得吗？", "追问态度"],
+    ["A", "Yes. I still use that plan in my lab work.", "值得。我现在做实验还在用这个计划方法。", "肯定＋现在还在用"],
+    ["B", "Good. Now, which view is closer to you: degree or yourself?", "好。那哪一种观点更接近你的想法：学位，还是认识自己？", "Q2 点题（原话）"],
+    ["A", "The degree view, I think. A good transcript opens the door to a good job.", "我觉得是学位这一派。一份好成绩单能敲开好工作的门。", "Q2 立场＋理由：好工作"],
+    ["B", "Why do you think so?", "你为什么这么想？", "追问理由"],
+    ["A", "Because a degree is the first thing employers check.", "因为学位是雇主第一个看的东西。", "补一条理由"],
+    ["B", "I see your point, but college is also about finding who I am.", "我明白你的意思，但大学也是认识自我的过程。", "让步＋另一派观点（原话）"],
+    ["A", "Fair enough. But without a degree, no door opens at all.", "有道理。可没有学位，连一扇门都不会开。", "退一步反驳"],
+    ["B", "True. So maybe we don’t really disagree.", "确实。所以我们也许并没有真正的分歧。", "找共识"],
+    ["A", "Maybe not. The degree is the floor, and trying is the rest.", "也许吧。学位是地板，其余的靠尝试。", "金句收束（背这一句）"],
+    ["B", "What about a student with no clear dream?", "那一个没有明确梦想的学生呢？", "追问新情况"],
+    ["A", "Start with a degree, then try things. A plan can grow.", "先把学位拿到，再去尝试。计划是可以慢慢长出来的。", "给办法"],
+    ["B", "That sounds reasonable. I like the idea of small steps.", "听起来挺合理。我喜欢小步前进这个想法。", "附和"],
+    ["A", "If I had kept three clubs, I would have been exhausted.", "要是我还留着三个社团，早就累垮了。", "If 虚拟（语法分）"],
+    ["B", "Right. One thing a term is enough.", "对。一学期一件事就够了。", "回到主张"],
+    ["A", "So my short answer is: choose a little, and finish it.", "所以我的简短回答是：少选一点，然后把它做完。", "收束自己"],
+    ["B", "And the degree opens the door. That’s about it from us.", "学位负责打开门。我们就说到这儿。", "收束全组"]
   ],
   marks:"追问 <b>4</b> · 澄清 <b>1</b> · 抢话 <b>1</b> · 附和 <b>3</b>　｜　加分：If 虚拟、定语从句　｜　Q1/Q2 每一小问都有直接回答（见上方覆盖核对）",
   vocab:[["rewarding", "有收获的"], ["elective", "选修课"], ["contest", "比赛"], ["deadline", "截止日期"], ["transcript", "成绩单"], ["habit", "习惯"], ["swap", "替换"], ["exhausted", "精疲力竭的"]]
@@ -457,40 +481,40 @@ const UNITS = [
     ["Q2 爱父母＝听话，还是意见不同也坦诚？你的看法？", "A：坦诚，但要选好语气和时机；B 追问 “Even when you disagree?” A 明确 “Yes, especially then.” 沉默不是 obedience"]
   ],
   script:[
-    ["A", "Three minutes. First, how to build a harmonious relationship with parents. Then, obey or be honest.", "拆题（两问＋关键词 harmonious）"],
-    ["B", "You start. For me, it is one fixed call a week.", "Q1 观点：每周固定电话"],
-    ["A", "Sorry, do you mean you never talk about your grades?", "澄清"],
-    ["B", "I do, but not first. First I ask how they are.", "解释：先问人，再问成绩"],
-    ["A", "That is warm. My parents text me every day, and I answer late.", "对照＋自己的反面例子"],
-    ["B", "Hang on — sorry to cut in, but a late answer hurts more than none.", "抢话＋点出问题"],
-    ["A", "I see your point. Some days I really have nothing to say.", "让步"],
-    ["B", "Then send a photo of your lunch. It says: I am fine.", "给办法（例子）"],
-    ["A", "That is easy enough. I will try it this week.", "接受建议"],
-    ["B", "Good. One photo costs ten seconds.", "补一句"],
-    ["A", "But my bigger problem is different.", "过渡到第二问"],
-    ["B", "What is it?", "追问"],
-    ["A", "They want me to change my major to finance.", "例子：父母要转专业"],
-    ["B", "Sorry, I didn’t catch that. Leave computer science?", "没听清＋确认"],
-    ["A", "Yes. They think coding is unstable and risky.", "原因"],
-    ["B", "Do you agree with them?", "追问态度"],
-    ["A", "No. But I understand they worry about my future.", "理解＋不同意"],
-    ["B", "Then what do you want them to see?", "追问"],
-    ["A", "That I can find work and still love it.", "一句话说清诉求"],
-    ["B", "And what did you say to them?", "追问"],
-    ["A", "Nothing for two months. I just nodded on the phone.", "承认：只点头＝回避"],
-    ["B", "That is silence, not obeying. It looks like agreement.", "点破：沉默≠服从"],
-    ["A", "True. If I had spoken earlier, we would be less stuck.", "If 虚拟（语法分）"],
-    ["B", "So, obey or be honest: what is your opinion?", "Q2 点题"],
-    ["A", "Honest, but with a calm tone and a good time.", "Q2 立场＋条件"],
-    ["B", "Even when you disagree with them?", "追问考试原话"],
-    ["A", "Yes, especially then. Say it once, in private.", "正面回答：尤其不同意时"],
-    ["B", "Right, exactly. A walk, not the dinner table.", "附和＋具体场景"],
-    ["A", "Last week we walked. I showed them my lab and a job list.", "例子：散步时谈"],
-    ["B", "And how did they take it?", "追问结果"],
-    ["A", "My father said nothing, then sent me a job ad.", "细节：父亲转发招聘"],
-    ["B", "That is a good sign. He is listening.", "解读＋安慰"],
-    ["A", "Blood is thicker than water. But trust needs talks.", "谚语（加分）"],
-    ["B", "And I will call on Sunday. That’s about it from us.", "呼应 Q1＋收束全组"]
+    ["A", "Three minutes. First, how to build a harmonious relationship with parents. Then, obey or be honest.", "三分钟。先讲怎样和父母建立和谐的关系，再讲听话还是坦诚。", "拆题（两问＋关键词 harmonious）"],
+    ["B", "You start. For me, it is one fixed call a week.", "你先来。对我来说，是每周一次固定通话。", "Q1 观点：每周固定电话"],
+    ["A", "Sorry, do you mean you never talk about your grades?", "不好意思，你是说你从不聊成绩吗？", "澄清"],
+    ["B", "I do, but not first. First I ask how they are.", "聊，但不是先聊。我先问他们过得好不好。", "解释：先问人，再问成绩"],
+    ["A", "That is warm. My parents text me every day, and I answer late.", "挺暖的。我爸妈每天给我发消息，我都回得很晚。", "对照＋自己的反面例子"],
+    ["B", "Hang on — sorry to cut in, but a late answer hurts more than none.", "等等——抱歉打断一下，但回得晚比不回还伤人心。", "抢话＋点出问题"],
+    ["A", "I see your point. Some days I really have nothing to say.", "我明白你的意思。有些天我真没什么可说的。", "让步"],
+    ["B", "Then send a photo of your lunch. It says: I am fine.", "那就发一张午饭的照片。它等于在说：我很好。", "给办法（例子）"],
+    ["A", "That is easy enough. I will try it this week.", "这挺简单的。我这周就试试。", "接受建议"],
+    ["B", "Good. One photo costs ten seconds.", "好。一张照片只要十秒钟。", "补一句"],
+    ["A", "But my bigger problem is different.", "但我更大的问题不是这个。", "过渡到第二问"],
+    ["B", "What is it?", "是什么？", "追问"],
+    ["A", "They want me to change my major to finance.", "他们想让我把专业转到金融。", "例子：父母要转专业"],
+    ["B", "Sorry, I didn’t catch that. Leave computer science?", "抱歉，我没听清。是离开计算机专业吗？", "没听清＋确认"],
+    ["A", "Yes. They think coding is unstable and risky.", "对。他们觉得写代码不稳定、有风险。", "原因"],
+    ["B", "Do you agree with them?", "你同意他们吗？", "追问态度"],
+    ["A", "No. But I understand they worry about my future.", "不同意。但我理解他们担心我的未来。", "理解＋不同意"],
+    ["B", "Then what do you want them to see?", "那你希望他们看到什么？", "追问"],
+    ["A", "That I can find work and still love it.", "看到我能找到工作，而且依然热爱这一行。", "一句话说清诉求"],
+    ["B", "And what did you say to them?", "那你跟他们说了什么？", "追问"],
+    ["A", "Nothing for two months. I just nodded on the phone.", "两个月什么都没说。我只是在电话里点头。", "承认：只点头＝回避"],
+    ["B", "That is silence, not obeying. It looks like agreement.", "那是沉默，不是听话。它看起来像是同意。", "点破：沉默≠服从"],
+    ["A", "True. If I had spoken earlier, we would be less stuck.", "确实。要是我早点开口，我们也不会卡得这么僵。", "If 虚拟（语法分）"],
+    ["B", "So, obey or be honest: what is your opinion?", "那么，听话还是坦诚：你的看法是什么？", "Q2 点题"],
+    ["A", "Honest, but with a calm tone and a good time.", "坦诚，但语气要平静，还要挑个好时机。", "Q2 立场＋条件"],
+    ["B", "Even when you disagree with them?", "即使你和他们意见不一致的时候也一样？", "追问考试原话"],
+    ["A", "Yes, especially then. Say it once, in private.", "对，尤其是那种时候。私下里说一次。", "正面回答：尤其不同意时"],
+    ["B", "Right, exactly. A walk, not the dinner table.", "对，没错。散步时谈，而不是在饭桌上。", "附和＋具体场景"],
+    ["A", "Last week we walked. I showed them my lab and a job list.", "上周我们去散步了。我带他们看了我的实验室和一张招聘清单。", "例子：散步时谈"],
+    ["B", "And how did they take it?", "他们反应怎么样？", "追问结果"],
+    ["A", "My father said nothing, then sent me a job ad.", "我爸什么都没说，后来给我转发了一条招聘广告。", "细节：父亲转发招聘"],
+    ["B", "That is a good sign. He is listening.", "这是个好迹象。他在听。", "解读＋安慰"],
+    ["A", "Blood is thicker than water. But trust needs talks.", "血浓于水。但信任需要靠交谈来建立。", "谚语（加分）"],
+    ["B", "And I will call on Sunday. That’s about it from us.", "我周日会打电话。我们就说到这儿。", "呼应 Q1＋收束全组"]
   ],
   marks:"追问 <b>6</b> · 澄清 <b>2</b> · 抢话 <b>1</b> · 附和 <b>2</b>　｜　加分：If 虚拟、谚语　｜　“harmonious / obey / be honest / even when you disagree” 全部原话点题",
   vocab:[["harmonious", "和谐的"], ["obey", "服从"], ["honest", "坦诚的"], ["major", "专业"], ["finance", "金融"], ["unstable", "不稳定的"], ["risky", "有风险的"], ["tone", "语气"]]
@@ -511,42 +535,42 @@ const UNITS = [
     ["Q2 线上交流能否完全取代面对面？为什么能/不能？", "B：不能完全取代——它是 supplement 不是 replacement；文字丢掉 tone；沉默打不出来；对远友是 bridge，不是 home"]
   ],
   script:[
-    ["A", "Three minutes. First: how does social media affect mental health? Then: online or face to face?", "拆题（Q1 用原话）"],
-    ["B", "I’ll take the first. You go.", "接题"],
-    ["A", "Okay. My view is simple: the app is not bad, but the use is.", "Q1 观点"],
-    ["B", "Can you give me an example?", "追问"],
-    ["A", "Last month I watched short videos until two in the morning.", "例子：刷到凌晨两点"],
-    ["B", "Sorry, do you mean you could not stop?", "澄清"],
-    ["A", "Right. The app learns what holds your thumb.", "解释：算法抓人"],
-    ["B", "Fair enough. And how did you feel the next day?", "附和＋追问感受"],
-    ["A", "Wired, slow, and late for class. My mood dropped.", "心理健康影响（三个词并列好背）"],
-    ["B", "That sounds bad. Did you change anything?", "追问做法"],
-    ["A", "Yes. Now my phone sleeps on the desk, not by my bed.", "规则一：手机放桌"],
-    ["B", "Does it work?", "追问效果"],
-    ["A", "Most nights. I fall asleep faster than before.", "效果"],
-    ["B", "My case is the same. Everyone online seems to be winning.", "对照＋比较"],
-    ["A", "Exactly. We compare our Tuesday with their best day.", "金句"],
-    ["B", "Hang on — sorry to cut in, but is that the app’s fault?", "抢话＋质疑"],
-    ["A", "Both. It feeds us, and we keep looking.", "各打一半"],
-    ["B", "So what else helps?", "追问办法"],
-    ["A", "Small rules. I turn off pop-ups at night.", "规则二：关弹窗"],
-    ["B", "That’s a good point. I put my phone in a drawer at dinner.", "附和＋自己的规则"],
-    ["A", "I see your point, but the phone is not only bad.", "让步转折"],
-    ["B", "True. My family group chat keeps me close to my grandma.", "反例：家人群"],
-    ["A", "Now the second question: can online talk fully replace face-to-face?", "Q2 点题（原话）"],
-    ["B", "No. It is a supplement, not a replacement.", "Q2 立场"],
-    ["A", "Why not?", "追问原因"],
-    ["B", "Text loses your tone. “Fine” can mean three things.", "理由一：没语气"],
-    ["A", "And a real friend can sit with you in silence.", "理由二：沉默陪伴"],
-    ["B", "Exactly. You can’t type a silence.", "金句"],
-    ["A", "But it is cheaper and faster.", "替对方说反方"],
-    ["B", "Faster, yes. But not deeper.", "让步＋转折"],
-    ["A", "For friends far away, online is a bridge.", "让步：异地是桥"],
-    ["B", "A bridge, not a home. Meet one friend a week.", "比喻＋规则"],
-    ["A", "If I were you, I would put the phone in my bag at dinner.", "If 虚拟（语法分）"],
-    ["B", "Good idea. Practice makes perfect, even at putting it down.", "谚语（加分）"],
-    ["A", "So my short answer is: use it with a purpose.", "收束自己"],
-    ["B", "And keep real rooms real. That’s about it from us.", "收束全组"]
+    ["A", "Three minutes. First: how does social media affect mental health? Then: online or face to face?", "三分钟。先讲：社交媒体怎样影响心理健康？再讲：线上还是面对面？", "拆题（Q1 用原话）"],
+    ["B", "I’ll take the first. You go.", "我接第一部分。你先说。", "接题"],
+    ["A", "Okay. My view is simple: the app is not bad, but the use is.", "好。我的观点很简单：软件本身不坏，坏的是用法。", "Q1 观点"],
+    ["B", "Can you give me an example?", "能举个例子吗？", "追问"],
+    ["A", "Last month I watched short videos until two in the morning.", "上个月我刷短视频一直刷到凌晨两点。", "例子：刷到凌晨两点"],
+    ["B", "Sorry, do you mean you could not stop?", "不好意思，你是说你停不下来？", "澄清"],
+    ["A", "Right. The app learns what holds your thumb.", "对。这个软件会学着摸清什么东西能留住你的大拇指。", "解释：算法抓人"],
+    ["B", "Fair enough. And how did you feel the next day?", "有道理。那你第二天感觉怎么样？", "附和＋追问感受"],
+    ["A", "Wired, slow, and late for class. My mood dropped.", "神经紧绷、反应迟钝，上课还迟到了。情绪也掉了下去。", "心理健康影响（三个词并列好背）"],
+    ["B", "That sounds bad. Did you change anything?", "听起来挺糟的。你后来改了什么吗？", "追问做法"],
+    ["A", "Yes. Now my phone sleeps on the desk, not by my bed.", "改了。现在手机睡在书桌上，不再放在床头。", "规则一：手机放桌"],
+    ["B", "Does it work?", "有用吗？", "追问效果"],
+    ["A", "Most nights. I fall asleep faster than before.", "大多数晚上有用。我比以前入睡快了。", "效果"],
+    ["B", "My case is the same. Everyone online seems to be winning.", "我也一样。网上好像人人都过得风生水起。", "对照＋比较"],
+    ["A", "Exactly. We compare our Tuesday with their best day.", "没错。我们拿自己的星期二去比别人的最好一天。", "金句"],
+    ["B", "Hang on — sorry to cut in, but is that the app’s fault?", "等等——抱歉打断一下，但这是软件的错吗？", "抢话＋质疑"],
+    ["A", "Both. It feeds us, and we keep looking.", "两边都有。它喂给我们内容，我们也一直盯着看。", "各打一半"],
+    ["B", "So what else helps?", "那还有什么办法管用？", "追问办法"],
+    ["A", "Small rules. I turn off pop-ups at night.", "小规矩。我晚上关掉弹窗通知。", "规则二：关弹窗"],
+    ["B", "That’s a good point. I put my phone in a drawer at dinner.", "说得好。我吃晚饭时把手机放进抽屉。", "附和＋自己的规则"],
+    ["A", "I see your point, but the phone is not only bad.", "我明白你的意思，但手机也不全是坏的。", "让步转折"],
+    ["B", "True. My family group chat keeps me close to my grandma.", "确实。家里的群聊让我和奶奶一直很亲近。", "反例：家人群"],
+    ["A", "Now the second question: can online talk fully replace face-to-face?", "现在看第二个问题：线上交流能完全取代面对面吗？", "Q2 点题（原话）"],
+    ["B", "No. It is a supplement, not a replacement.", "不能。它是补充，不是替代。", "Q2 立场"],
+    ["A", "Why not?", "为什么不能？", "追问原因"],
+    ["B", "Text loses your tone. “Fine” can mean three things.", "文字丢掉了语气。“Fine” 可以有三层意思。", "理由一：没语气"],
+    ["A", "And a real friend can sit with you in silence.", "而且真正的朋友可以安安静静地陪着你。", "理由二：沉默陪伴"],
+    ["B", "Exactly. You can’t type a silence.", "没错。沉默是打不出来的。", "金句"],
+    ["A", "But it is cheaper and faster.", "但它更便宜、更快。", "替对方说反方"],
+    ["B", "Faster, yes. But not deeper.", "更快，是的。但不够深。", "让步＋转折"],
+    ["A", "For friends far away, online is a bridge.", "对远方的朋友来说，线上是一座桥。", "让步：异地是桥"],
+    ["B", "A bridge, not a home. Meet one friend a week.", "是一座桥，不是家。每周至少见一个朋友。", "比喻＋规则"],
+    ["A", "If I were you, I would put the phone in my bag at dinner.", "如果我是你，我会在吃饭时把手机放进包里。", "If 虚拟（语法分）"],
+    ["B", "Good idea. Practice makes perfect, even at putting it down.", "好主意。熟能生巧，放下手机也一样。", "谚语（加分）"],
+    ["A", "So my short answer is: use it with a purpose.", "所以我的简短回答是：带着目的去用它。", "收束自己"],
+    ["B", "And keep real rooms real. That’s about it from us.", "让真实的房间保持真实。我们就说到这儿。", "收束全组"]
   ],
   marks:"追问 <b>5</b> · 澄清 <b>1</b> · 抢话 <b>1</b> · 附和 <b>3</b>　｜　加分：If 虚拟、谚语、比较结构　｜　Q1（mental health）与 Q2（fully replace + why）均原话点题",
   vocab:[["mental health", "心理健康"], ["thumb", "拇指"], ["wired", "亢奋的"], ["mood", "情绪"], ["compare", "比较"], ["pop-up", "弹窗"], ["drawer", "抽屉"], ["supplement", "补充"], ["replacement", "替代品"], ["silence", "沉默"]]
@@ -558,7 +582,7 @@ const UNITS = [
     ["0:00–0:15", "双方一句", "三问点名：the saying / the qualities / any change"],
     ["0:15–1:05", "B 起，交替", "Q1：B 释义“选人品不选笑话”，A 回扣 virtue=character，例子室友手抄笔记"],
     ["1:05–1:50", "交替", "Q2：诚实＋忠诚 → A 补“勇气” → 让步“私下说一次，别伤人”"],
-    ["1:50–2:30", "A 起，交替", "Q3：标准变了——高中选“好玩”，现在看“方向”；B 举大一和好友吵架后聊两小时"],
+    ["1:50–2:30", "A 起，交替", "Q3：标准变了——高中选“好玩”，现在看“方向”；B 举这学期刚开学和好友吵架、聊两小时"],
     ["2:30–2:45", "互相追问", "A 说更包容；B 金句“更宽也更严”"],
     ["2:45–3:00", "任一方", "If 虚拟＋谚语＋一句收束，停"]
   ],
@@ -568,40 +592,40 @@ const UNITS = [
     ["Q3 上大学后你的标准变了吗？", "B：变了——高中选 fun，现在看 shared direction；A：更 tolerant；合：wider on the surface, firmer at the bottom"]
   ],
   script:[
-    ["A", "Okay, three questions: the saying, the qualities, and any change. Let’s start.", "三问点名（开头背死）"],
-    ["B", "The saying means: befriend the person, not his jokes.", "Q1 释义"],
-    ["A", "Right, exactly. Friendship with his virtue: choose his character.", "Q1 回扣原话"],
-    ["B", "Virtue sounds old, but it is simple: he keeps his word.", "落到一句话"],
-    ["A", "Can you give me an example?", "追问例子"],
-    ["B", "Last exam week I had a fever. My roommate copied notes for me by hand.", "例子：发烧＋手抄笔记"],
-    ["A", "Sorry, do you mean he wrote them out, not just sent a photo?", "澄清"],
-    ["B", "By hand, at one a.m. He asked for nothing back.", "细节＋不计回报"],
-    ["A", "That is a friend with virtue.", "评价"],
-    ["B", "He also told me my idea was weak, in private.", "补充：私下说真话"],
-    ["A", "And did you listen?", "追问"],
-    ["B", "I did, a week later. He was right.", "承认＋结果"],
-    ["A", "That is real honesty. Now, what qualities do you value most?", "转 Q2（原话）"],
-    ["B", "Honesty first, then loyalty. Someone who stays when it is boring.", "Q2：诚实＋忠诚"],
-    ["A", "I see your point, but honesty can become rudeness.", "让步＋边界"],
-    ["B", "Fair enough. Say it once, in private, and mean to help.", "附和＋给边界"],
-    ["A", "I would add courage.", "补一个品质"],
-    ["B", "Why courage?", "追问"],
-    ["A", "A true friend tells you the hard thing to your face.", "定义（定语从句）"],
-    ["B", "And still sits with you after that.", "补一句，成对好背"],
-    ["A", "Right. And have your standards changed since college?", "转 Q3（原话）"],
-    ["B", "Yes. In high school I chose friends for fun.", "Q3：高中看“好玩”"],
-    ["A", "Sorry, did you say for fun?", "没听清确认"],
-    ["B", "For fun. Now I look at shared direction.", "现在看“方向”"],
-    ["A", "What made you change?", "追问原因"],
-    ["B", "A big fight with my best friend in my first term.", "原因：大一吵架"],
-    ["A", "And what happened?", "追问结果"],
-    ["B", "We talked for two hours, and stayed friends.", "结果：聊了两小时"],
-    ["A", "Mine changed too. I am more tolerant of differences.", "A 的变化：更包容"],
-    ["B", "Wider on the surface, firmer at the bottom.", "金句（对称好背）"],
-    ["A", "If I had judged my lab partner by his habits, I would have missed a good friend.", "If 虚拟（语法分）"],
-    ["B", "A friend in need is a friend indeed.", "谚语（加分）"],
-    ["A", "So virtue is the floor of friendship.", "收束：美德是底线"],
-    ["B", "With room for two different people. That’s about it from us.", "收束全组"]
+    ["A", "Okay, three questions: the saying, the qualities, and any change. Let’s start.", "好，三个问题：这句谚语、朋友的品质，还有有没有变化。我们开始吧。", "三问点名（开头背死）"],
+    ["B", "The saying means: befriend the person, not his jokes.", "这句话的意思是：交的是这个人，不是他的笑话。", "Q1 释义"],
+    ["A", "Right, exactly. Friendship with his virtue: choose his character.", "对，没错。‘友其德’：看的是他的品格。", "Q1 回扣原话"],
+    ["B", "Virtue sounds old, but it is simple: he keeps his word.", "‘德行’听起来老派，其实很简单：说话算数。", "落到一句话"],
+    ["A", "Can you give me an example?", "能举个例子吗？", "追问例子"],
+    ["B", "Two weeks ago I had a fever. My roommate copied notes for me by hand.", "两周前我发烧了。室友手抄了一份笔记给我。", "例子：发烧＋手抄笔记"],
+    ["A", "Sorry, do you mean he wrote them out, not just sent a photo?", "不好意思，你是说他手写出来，不只是发了张照片？", "澄清"],
+    ["B", "By hand, at one a.m. He asked for nothing back.", "手写的，凌晨一点。他什么回报都没要。", "细节＋不计回报"],
+    ["A", "That is a friend with virtue.", "那才是有德行的朋友。", "评价"],
+    ["B", "He also told me my idea was weak, in private.", "他还私下告诉我，我的想法站不住脚。", "补充：私下说真话"],
+    ["A", "And did you listen?", "那你听进去了吗？", "追问"],
+    ["B", "I did, a week later. He was right.", "听进去了，一周之后。他是对的。", "承认＋结果"],
+    ["A", "That is real honesty. Now, what qualities do you value most?", "这才是真正的坦诚。那，你最看重朋友的哪些品质？", "转 Q2（原话）"],
+    ["B", "Honesty first, then loyalty. Someone who stays when it is boring.", "首要是诚实，其次是忠诚。无聊的时候还留下来的人。", "Q2：诚实＋忠诚"],
+    ["A", "I see your point, but honesty can become rudeness.", "我明白你的意思，但诚实也可能变成无礼。", "让步＋边界"],
+    ["B", "Fair enough. Say it once, in private, and mean to help.", "有道理。私下说一次，而且是真心为对方好。", "附和＋给边界"],
+    ["A", "I would add courage.", "我会再加一条：勇气。", "补一个品质"],
+    ["B", "Why courage?", "为什么是勇气？", "追问"],
+    ["A", "A true friend tells you the hard thing to your face.", "真正的朋友会当着你的面说难听的真话。", "定义（定语从句）"],
+    ["B", "And still sits with you after that.", "说完之后，还是会坐在你身边。", "补一句，成对好背"],
+    ["A", "Right. And have your standards changed since college?", "对。那上大学以后你的标准变了吗？", "转 Q3（原话）"],
+    ["B", "Yes. In high school I chose friends for fun.", "变了。高中的时候我交朋友就图个好玩。", "Q3：高中看“好玩”"],
+    ["A", "Sorry, did you say for fun?", "抱歉，你是说图好玩？", "没听清确认"],
+    ["B", "For fun. Now I look at shared direction.", "图好玩。现在我看的是方向是否一致。", "现在看“方向”"],
+    ["A", "What made you change?", "是什么让你改变的？", "追问原因"],
+    ["B", "A big fight with my best friend at the start of this term.", "这学期刚开学，和最好的朋友大吵了一架。", "原因：开学时吵架"],
+    ["A", "And what happened?", "后来怎么样了？", "追问结果"],
+    ["B", "We talked for two hours, and stayed friends.", "我们聊了两个小时，还是朋友。", "结果：聊了两小时"],
+    ["A", "Mine changed too. I am more tolerant of differences.", "我的标准也变了。我对差异更包容了。", "A 的变化：更包容"],
+    ["B", "Wider on the surface, firmer at the bottom.", "表面上更宽，底线上更严。", "金句（对称好背）"],
+    ["A", "If I had judged my lab partner by his habits, I would have missed a good friend.", "要是我当初凭生活习惯去评判实验搭档，就会错过一个好朋友。", "If 虚拟（语法分）"],
+    ["B", "A friend in need is a friend indeed.", "患难见真情。", "谚语（加分）"],
+    ["A", "So virtue is the floor of friendship.", "所以美德是友情的底线。", "收束：美德是底线"],
+    ["B", "With room for two different people. That’s about it from us.", "而底线之上，容得下两个不同的人。我们就说到这儿。", "收束全组"]
   ],
   marks:"追问 <b>6</b> · 澄清 <b>2</b> · 附和 <b>2</b> · 抢话 <b>0–1</b>（可选）　｜　加分：If 虚拟、定语从句、谚语　｜　三问均以考试原话点题并正面回答",
   vocab:[["virtue", "美德"], ["loyalty", "忠诚"], ["quality", "品质"], ["rudeness", "无礼"], ["courage", "勇气"], ["tolerant", "包容的"], ["direction", "方向"], ["in private", "私下"]]
@@ -611,106 +635,106 @@ const UNITS = [
 const EXTRA = [
 {unit:'U1-1　College Life', sets:[
  {name:'备用 1｜晨跑＋食堂调研', lines:[
-  ['A','I run two kilometres before the first class. Nobody grades it, but it sets the day.'],
-  ['B','Sorry, do you mean the running itself makes college rewarding?'],
-  ['A','Not the running. The showing up. Once I show up daily, the rest gets easier.'],
-  ['B','Fair enough. Mine was the canteen survey: forty strangers, one form, a lot of patience.']]},
+  ['A','I run two kilometres before the first class. Nobody grades it, but it sets the day.','第一节课前我跑两公里。没人给这个打分，但它定下了一整天的状态。'],
+  ['B','Sorry, do you mean the running itself makes college rewarding?','不好意思，你是说跑步本身就让你觉得大学有收获？'],
+  ['A','Not the running. The showing up. Once I show up daily, the rest gets easier.','不是跑步，是‘坚持出现’。一旦我每天都到场，其他事就变容易了。'],
+  ['B','Fair enough. Mine was the canteen survey: forty strangers, one form, a lot of patience.','有道理。我的是食堂问卷：四十个陌生人，一张表，很多耐心。']]},
  {name:'备用 2｜兼职发传单＋志愿岗', lines:[
-  ['A','I handed out flyers for a part-time job last term. People walked past all afternoon.'],
-  ['B','And what did that teach you that a lecture could not?'],
-  ['A','That I can keep going when nobody is listening. It is a habit, not a story.'],
-  ['B','Right, exactly. Mine was the weekend shift at the old folks home, teaching phones twice.']]}
+  ['A','I handed out flyers for a part-time job last summer. People walked past all afternoon.','今年暑假我做兼职发传单。整个下午人们都从我身边走过。'],
+  ['B','And what did that teach you that a lecture could not?','那这件事教了你什么，是课堂教不了的？'],
+  ['A','That I can keep going when nobody is listening. It is a habit, not a story.','它教会我：没人听的时候我也能坚持下去。这是一种习惯，不只是一个故事。'],
+  ['B','Right, exactly. Mine was the weekend shift at the old folks home, teaching phones twice.','对，没错。我的是周末去养老院值班，把教用手机讲了两遍。']]}
 ]},
 {unit:'U2-1　Parents’ Love', sets:[
  {name:'备用 1｜生活费记账＋家庭聚会缺席', lines:[
-  ['A','I skipped a family dinner to finish a project. I gave them the facts, not an excuse.'],
-  ['B','Sorry, do you mean you told them the deadline instead of saying the party was boring?'],
-  ['A','Exactly. They were not happy, but nobody was guessing behind my back.'],
-  ['B','Fair enough. On money, I show them where the allowance goes, so worry has nothing to feed on.']]},
+  ['A','I skipped a family dinner to finish a project. I gave them the facts, not an excuse.','我为了赶完一个项目没去家庭聚餐。我跟他们讲了事实，而不是找借口。'],
+  ['B','Sorry, do you mean you told them the deadline instead of saying the party was boring?','不好意思，你是说你跟他们说了截止日期，而不是说聚餐很无聊？'],
+  ['A','Exactly. They were not happy, but nobody was guessing behind my back.','没错。他们不高兴，但没人会在背后瞎猜。'],
+  ['B','Fair enough. On money, I show them where the allowance goes, so worry has nothing to feed on.','有道理。钱的事，我会给他们看生活费花在哪，这样他们就没东西可担心了。']]},
  {name:'备用 2｜手机报平安＋边界', lines:[
-  ['A','One message a day. Alive, ate, going to the lab. It is a low bar, but it built trust.'],
-  ['B','Hang on — sorry to cut in, but does a three-word message really count as a talk?'],
-  ['A','Not as a talk. As a floor. Trust first, then the longer talk on Sunday.'],
-  ['B','I see your point. In my family we set boundaries: advice yes, decisions mine.']]}
+  ['A','One message a day. Alive, ate, going to the lab. It is a low bar, but it built trust.','每天一条消息：还活着，吃了，去实验室了。要求很低，但它建立了信任。'],
+  ['B','Hang on — sorry to cut in, but does a three-word message really count as a talk?','等等——抱歉打断一下，但三个字的消息也算聊天吗？'],
+  ['A','Not as a talk. As a floor. Trust first, then the longer talk on Sunday.','不算聊天，算底线。先有信任，周日再长聊。'],
+  ['B','I see your point. In my family we set boundaries: advice yes, decisions mine.','我明白你的意思。在我们家，我们划清边界：建议可以听，决定归我。']]}
 ]},
 {unit:'U4-1　Social Media', sets:[
  {name:'备用 1｜论坛同好＋线上吵架', lines:[
-  ['B','For a rare interest, forums are gold. I found ten people who shoot on old cameras.'],
-  ['A','Sorry, do you mean the forum taught you more than the short-video comments?'],
-  ['B','Much more. Comments are noise; a forum keeps a thread for weeks.'],
-  ['A','I see your point, but I lost a friendship in a group chat over one misread sentence.']]},
+  ['B','For a rare interest, forums are gold. I found ten people who shoot on old cameras.','对于小众爱好，论坛就是宝藏。我在上面找到了十个用老相机拍照的人。'],
+  ['A','Sorry, do you mean the forum taught you more than the short-video comments?','不好意思，你是说论坛教你的比短视频评论区更多？'],
+  ['B','Much more. Comments are noise; a forum keeps a thread for weeks.','多得多。评论区是噪音；论坛的一个帖子能延续好几周。'],
+  ['A','I see your point, but I lost a friendship in a group chat over one misread sentence.','我明白你的意思，但我在一个群聊里因为一句话被误读，丢了一段友谊。']]},
  {name:'备用 2｜宿舍断网＋睡前习惯', lines:[
-  ['A','We set a dorm rule: no phones at the dinner table. First week, everyone cheated.'],
-  ['B','Hang on — sorry to cut in, but did the rule actually change anything?'],
-  ['A','After a few days, talk got easier. You hear the tone, you watch the reaction.'],
-  ['B','Fair enough. I charge mine outside the bedroom now, and I fall asleep faster.']]}
+  ['A','We set a dorm rule: no phones at the dinner table. First week, everyone cheated.','我们宿舍定了条规矩：吃饭时不许看手机。第一周，人人都犯规。'],
+  ['B','Hang on — sorry to cut in, but did the rule actually change anything?','等等——抱歉打断一下，这条规矩真的改变了什么吗？'],
+  ['A','After a few days, talk got easier. You hear the tone, you watch the reaction.','过了几天，聊天变容易了。你能听到语气，也能看到反应。'],
+  ['B','Fair enough. I charge mine outside the bedroom now, and I fall asleep faster.','有道理。我现在把手机放在卧室外面充电，入睡也快了。']]}
 ]},
 {unit:'U5-1　Friendship', sets:[
  {name:'备用 1｜比赛队友改代码到十点', lines:[
-  ['A','Our contest team nearly broke down last month. One teammate stayed until ten, checking code line by line.'],
-  ['B','Sorry, do you mean it was not his part of the work?'],
-  ['A','Not his part. He stayed anyway. That is the person I trust now.'],
-  ['B','Not only did you finish the project, but you also became closer friends.']]},
+  ['A','Our contest team nearly broke down last month. One teammate stayed until ten, checking code line by line.','上个月我们比赛队差点散了。有个队友一直留到十点，一行一行地检查代码。'],
+  ['B','Sorry, do you mean it was not his part of the work?','不好意思，你是说那不是他负责的部分？'],
+  ['A','Not his part. He stayed anyway. That is the person I trust now.','不是他负责的部分。他还是留下来了。那个人就是我现在最信任的人。'],
+  ['B','Not only did you finish the project, but you also became closer friends.','你们不仅完成了项目，还成了更要好的朋友。']]},
  {name:'备用 2｜高中好友自然断联', lines:[
-  ['B','After the gaokao, close friends slowly stopped talking. We went to different cities.'],
-  ['A','Hang on — sorry to cut in, do you mean they let you down, or you just grew apart?'],
-  ['B','Mostly grew apart. I learned to accept differences instead of forcing old closeness.'],
-  ['A','And the ones left are those who can tell you that you are wrong, and still sit with you.']]}
+  ['B','After the gaokao, close friends slowly stopped talking. We went to different cities.','高考之后，好朋友们慢慢就不联系了。我们去了不同的城市。'],
+  ['A','Hang on — sorry to cut in, do you mean they let you down, or you just grew apart?','等等——抱歉打断一下，你是说他们让你失望了，还是只是渐渐疏远了？'],
+  ['B','Mostly grew apart. I learned to accept differences instead of forcing old closeness.','主要是渐渐疏远。我学会了接受差异，而不是硬要回到从前的亲密。'],
+  ['A','And the ones left are those who can tell you that you are wrong, and still sit with you.','而留下来的人，是那些能告诉你你错了、却还愿意陪着你的人。']]}
 ]}
 ];
 
 const APPX_A = [
  {k:'A1', t:'追问细节（往下挖一层）', items:[
-  ['Could you say a bit more about that?','让对方展开'],
-  ['What exactly do you mean by 【that】?','抓对方用过的词'],
-  ['Can you give me an example?','从观点追到事例'],
-  ['How did you actually do that?','从态度追到做法'],
-  ['So what happened next?','让故事往前走'],
-  ['What made you change your mind?','追变化']]},
+  ['Could you say a bit more about that?','能再多说一点吗？','让对方展开'],
+  ['What exactly do you mean by 【that】?','你说的【那个】具体是什么意思？','抓对方用过的词'],
+  ['Can you give me an example?','能给我举个例子吗？','从观点追到事例'],
+  ['How did you actually do that?','你实际上是怎么做到的？','从态度追到做法'],
+  ['So what happened next?','那后来发生了什么？','让故事往前走'],
+  ['What made you change your mind?','是什么让你改变了主意？','追变化']]},
  {k:'A2', t:'澄清与确认（听不懂时的体面说法）', items:[
-  ['Sorry, could you say that again?','整句没听清'],
-  ['Sorry, I didn’t catch the last word.','只丢一个词'],
-  ['Do you mean 【…】?','复述理解请确认'],
-  ['Are you talking about 【A】 or 【B】?','二选一确认'],
-  ['So if I understand you right, you’re saying 【…】.','整段确认'],
-  ['Wait, I lost you at 【the salary part】.','诚实说断在哪']]},
+  ['Sorry, could you say that again?','抱歉，能再说一遍吗？','整句没听清'],
+  ['Sorry, I didn’t catch the last word.','抱歉，最后一个词我没听清。','只丢一个词'],
+  ['Do you mean 【…】?','你的意思是【……】吗？','复述理解请确认'],
+  ['Are you talking about 【A】 or 【B】?','你说的是【A】还是【B】？','二选一确认'],
+  ['So if I understand you right, you’re saying 【…】.','所以如果我理解得没错，你是在说【……】。','整段确认'],
+  ['Wait, I lost you at 【the salary part】.','等等，你说到【工资那部分】我就跟丢了。','诚实说断在哪']]},
  {k:'A3', t:'接话与转移（接得住，也推得动）', items:[
-  ['That’s a good point, and it makes me think of 【…】.','接住＋推进'],
-  ['Right, exactly. And what’s more, 【…】.','附和＋补充'],
-  ['I see your point, but I’d say 【…】.','半同意＋转折'],
-  ['Sorry to cut in, but 【…】.','礼貌抢话'],
-  ['Going back to what you said about 【…】.','把话题拉回来'],
-  ['We’re running out of time — shall I sum up?','收束＋交棒']]},
+  ['That’s a good point, and it makes me think of 【…】.','这个点说得很好，让我想到【……】。','接住＋推进'],
+  ['Right, exactly. And what’s more, 【…】.','对，没错。而且还有一点，【……】。','附和＋补充'],
+  ['I see your point, but I’d say 【…】.','我明白你的意思，但我觉得【……】。','半同意＋转折'],
+  ['Sorry to cut in, but 【…】.','抱歉打断一下，不过【……】。','礼貌抢话'],
+  ['Going back to what you said about 【…】.','回到你刚才说的【……】。','把话题拉回来'],
+  ['We’re running out of time — shall I sum up?','时间快到了，我来总结一下好吗？','收束＋交棒']]},
  {k:'A4', t:'总结与收束（最后 20 秒）', items:[
-  ['So, to sum up what we said: 【…】.','一句话总结双方'],
-  ['What we agree on is 【…】; where we differ is 【…】.','讲清共识与分歧'],
-  ['I think we’ve covered both parts.','收束信号'],
-  ['Let me put it in one sentence: 【…】.','压成一句'],
-  ['My short answer is 【…】 — what about yours?','总结＋回抛'],
-  ['That’s about it from us.','自然停住']]}
+  ['So, to sum up what we said: 【…】.','那么，总结一下我们说的：【……】。','一句话总结双方'],
+  ['What we agree on is 【…】; where we differ is 【…】.','我们一致的地方是【……】；分歧在于【……】。','讲清共识与分歧'],
+  ['I think we’ve covered both parts.','我想两个部分我们都谈到了。','收束信号'],
+  ['Let me put it in one sentence: 【…】.','我用一句话概括：【……】。','压成一句'],
+  ['My short answer is 【…】 — what about yours?','我的简短回答是【……】——你呢？','总结＋回抛'],
+  ['That’s about it from us.','我们就说到这儿。','自然停住']]}
 ];
 
 const APPX_B = {
   b1:['低声把题念一遍，抓住两个关键词（mental health / replace；virtue / qualities）——念出声是把 10 秒思考时间合法化。',
-      '把题拆成两半说给对方：So the question is really two things: how it affects us, and whether it can replace anything.',
-      '当场分工：Do you want to take the first part? I’ll take the second and then we can swap. 这一句直接拿分。'],
-  b2:[['Okay, so the question is whether 【…】.','复述题目'],
-      ['That’s a big question. Let me start with what I’ve seen myself.','拉到自己身上'],
-      ['I can only speak for myself, but 【…】.','免责式开场'],
-      ['I think there are two sides, and I’m more on the 【…】 side.','先给立场'],
-      ['Honestly, I hadn’t thought about it before, but 【…】.','示弱反而安全'],
-      ['Before we start — which part do you want to take?','分工拿分']],
-  b3:[['承认','I’m not sure I have a strong view on this.'],
-      ['缩小','But one thing I have noticed is 【…】. 收到你熟悉的一小块。'],
+      '把题拆成两半说给对方：So the question is really two things: how it affects us, and whether it can replace anything.（这个问题其实分两件事：它怎样影响我们，以及它能否取代什么。）',
+      '当场分工：Do you want to take the first part? I’ll take the second and then we can swap.（你想先讲第一部分吗？我来第二部分，然后我们可以交换。）这一句直接拿分。'],
+  b2:[['Okay, so the question is whether 【…】.','好，问题是【……】是否如此。','复述题目'],
+      ['That’s a big question. Let me start with what I’ve seen myself.','这是个很大的问题。我先从我亲眼见到的事说起吧。','拉到自己身上'],
+      ['I can only speak for myself, but 【…】.','我只能代表我自己，不过【……】。','免责式开场'],
+      ['I think there are two sides, and I’m more on the 【…】 side.','我觉得有两面，而我更偏向【……】那一面。','先给立场'],
+      ['Honestly, I hadn’t thought about it before, but 【…】.','老实说，我以前没想过这个，不过【……】。','示弱反而安全'],
+      ['Before we start — which part do you want to take?','开始之前——你想负责哪部分？','分工拿分']],
+  b3:[['承认','I’m not sure I have a strong view on this.（我不确定自己对这个问题有很强的看法。）'],
+      ['缩小','But one thing I have noticed is 【…】.（但我注意到的一点是【……】。）收到你熟悉的一小块。'],
       ['举例','时间 + 地点 + 人，三句话说清（上周、宿舍、室友）。'],
-      ['回抛','Have you seen the same thing? 话头交出去，你又有时间想。']],
-  b5:[['U1','College is rewarding in two ways: what you study, and who you become.','大学生活'],
-      ['U2','My answer starts with one small habit: a fixed call.','亲情'],
-      ['U4','Social media is neither good nor bad by itself; the use decides.','社交媒体'],
-      ['U5','Virtue is the floor of a friendship, not the whole house.','友谊']],
-  b4:['不要沉默超过 3 秒。宁可说 Well, let me think for a second.',
-      '不要说完 I don’t know 就停，补一句 but from what I’ve seen…',
-      '不要用中文解释，换 the thing that… / the place where… 绕过去。']
+      ['回抛','Have you seen the same thing?（你也遇到过同样的情况吗？）话头交出去，你又有时间想。']],
+  b5:[['U1','College is rewarding in two ways: what you study, and who you become.','大学带来的收获有两个方面：你学到的东西，以及你成为怎样的人。','大学生活'],
+      ['U2','My answer starts with one small habit: a fixed call.','我的回答从一个很小的习惯开始：一次固定的通话。','亲情'],
+      ['U4','Social media is neither good nor bad by itself; the use decides.','社交媒体本身不分好坏，关键在于怎么用。','社交媒体'],
+      ['U5','Virtue is the floor of a friendship, not the whole house.','美德是友情的底线，而不是整座房子。','友谊']],
+  b4:['不要沉默超过 3 秒。宁可说 Well, let me think for a second.（嗯，让我想一下。）',
+      '不要说完 I don’t know（我不知道）就停，补一句 but from what I’ve seen…（但就我见过的来说……）',
+      '不要用中文解释，换 the thing that… / the place where…（“那个……的东西”／“那个……的地方”）绕过去。']
 };
 
 const APPX_C = [
@@ -766,6 +790,7 @@ const CHEAT = [
 /* ================== 渲染 ================== */
 const $ = s => document.querySelector(s);
 const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+const esc = (t) => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 const NAV = [
  ['home','首页'],['u1','U1'],['u2','U2'],['u4','U4'],['u5','U5'],
@@ -806,10 +831,10 @@ function renderToc(){
 }
 
 function unitSection(u, idx){
-  const qs = TQ[u.id].map((q,i) => `<div class="q"><div class="qn">Q${i+1}</div><div class="qt en">${q}</div></div>`).join('');
+  const qs = TQ[u.id].map(([q,tr],i) => `<div class="q"><div class="qn">Q${i+1}</div><div class="qt en spk" data-say="${esc(q)}">${q}</div><div class="tr">${tr}</div></div>`).join('');
   const sk = u.sk.map(([t,w,d]) => `<div class="row"><div class="c1">${t}<span>${w}</span></div><div class="c2">${d}</div></div>`).join('');
-  const dlg = u.script.map(([sp,txt,zh]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say en">${txt}${zh ? `<div class="zh">${zh}</div>` : ''}</div></div>`).join('');
-  const vocab = u.vocab.map(([w,z]) => `<span class="wd"><b class="en">${w}</b><span>${z}</span></span>`).join('');
+  const dlg = u.script.map(([sp,txt,tr,note]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say"><div class="en spk" data-say="${esc(txt)}">${txt}</div>${tr ? `<div class="tr">${tr}</div>` : ''}${note ? `<div class="zh">${note}</div>` : ''}</div></div>`).join('');
+  const vocab = u.vocab.map(([w,z]) => `<span class="wd"><b class="en spk" data-say="${esc(w)}">${w}</b><span>${z}</span></span>`).join('');
   const prev = UNITS[idx-1], next = UNITS[idx+1];
   return `
   <div class="card">
@@ -844,7 +869,7 @@ function unitSection(u, idx){
   </div>
 
   <details open>
-    <summary><span class="tag">好背稿</span><span class="tt">逐句短稿（英文＋中文提示，可点上方朗读）</span><span class="cx">›</span></summary>
+    <summary><span class="tag">好背稿</span><span class="tt">逐句短稿（中英对照 · 点句子即朗读）</span><span class="cx">›</span></summary>
     <div class="dbody"><div class="dlg">${dlg}</div></div>
   </details>
 
@@ -879,6 +904,7 @@ function renderUnit(route){
 
 function speakUnit(u, btn){
   const synth = window.speechSynthesis;
+  stopSpk();
   synth.cancel();
   if(btn.dataset.on === '1'){ btn.dataset.on='0'; btn.querySelector('span').textContent='朗读取全文'; return; }
   btn.dataset.on='1'; btn.querySelector('span').textContent='停止朗读';
@@ -901,7 +927,7 @@ function renderExtra(){
       ${g.sets.map(s => `
         <details>
           <summary><span class="tag">换</span><span class="tt">${s.name}</span><span class="cx">›</span></summary>
-          <div class="dbody"><div class="dlg">${s.lines.map(([sp,t]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say en">${t}</div></div>`).join('')}</div></div>
+          <div class="dbody"><div class="dlg">${s.lines.map(([sp,t,tr]) => `<div class="turn ${sp.toLowerCase()}"><div class="who">${sp}</div><div class="say"><div class="en spk" data-say="${esc(t)}">${t}</div><div class="tr">${tr || ''}</div></div></div>`).join('')}</div></div>
         </details>`).join('')}
     </div>`).join('');
 }
@@ -910,7 +936,7 @@ function renderAppendix(){
   const a = APPX_A.map(g => `
     <details>
       <summary><span class="tag">${g.k}</span><span class="tt">${g.t}</span><span class="cx">›</span></summary>
-      <div class="dbody">${g.items.map(([en,zh]) => `<div class="sent"><div class="s1 en">${en}</div><div class="s2">${zh}</div></div>`).join('')}</div>
+      <div class="dbody">${g.items.map(([en,tr,hint]) => `<div class="sent"><div class="s1 en spk" data-say="${esc(en)}">${en}</div><div class="tr">${tr}${hint ? `<span class="hint">${hint}</span>` : ''}</div></div>`).join('')}</div>
     </details>`).join('');
 
   const b = `
@@ -920,7 +946,7 @@ function renderAppendix(){
     </details>
     <details>
       <summary><span class="tag">B2</span><span class="tt">六句万能开场</span><span class="cx">›</span></summary>
-      <div class="dbody">${APPX_B.b2.map(([en,zh]) => `<div class="sent"><div class="s1 en">${en}</div><div class="s2">${zh}</div></div>`).join('')}</div>
+      <div class="dbody">${APPX_B.b2.map(([en,tr,hint]) => `<div class="sent"><div class="s1 en spk" data-say="${esc(en)}">${en}</div><div class="tr">${tr}<span class="hint">${hint}</span></div></div>`).join('')}</div>
     </details>
     <details>
       <summary><span class="tag">B3</span><span class="tt">真的没话说时的四步续命</span><span class="cx">›</span></summary>
@@ -928,7 +954,7 @@ function renderAppendix(){
     </details>
     <details>
       <summary><span class="tag">B5</span><span class="tt">四道题的第一句（照读也行，只读这一句）</span><span class="cx">›</span></summary>
-      <div class="dbody">${APPX_B.b5.map(([c,en,zh]) => `<div class="sent"><div class="s2"><b>${c}</b>　${zh}</div><div class="s1 en">${en}</div></div>`).join('')}</div>
+      <div class="dbody">${APPX_B.b5.map(([c,en,tr,zh]) => `<div class="sent"><div class="s2"><b>${c}</b>　${zh}</div><div class="s1 en spk" data-say="${esc(en)}">${en}</div><div class="tr">${tr}</div></div>`).join('')}</div>
     </details>
     <details>
       <summary><span class="tag">B4</span><span class="tt">三条硬禁忌</span><span class="cx">›</span></summary>
@@ -943,7 +969,8 @@ function renderAppendix(){
       </details>`).join('')}
     <div class="card">
       <h2 class="h2"><i class="bar"></i><span>最后 20 秒怎么收</span></h2>
-      <p class="en" style="margin:0 0 .7em">Okay, I think we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</p>
+      <p class="en spk" style="margin:0 0 .45em" data-say="Okay, I think we've covered both parts. For me the short answer is something, and you said something. That's about it from us.">Okay, I think we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</p>
+      <div class="tr" style="margin:0 0 .8em">好，我想两个部分我们都谈到了。对我来说简短的回答是【……】，而你说的是【……】。我们就说到这儿。</div>
       <p class="muted" style="margin:0">一句总结自己、一句带上对方，然后自然停住；不要用 In conclusion，也不要突然安静下来等老师喊停。</p>
     </div>`;
 
@@ -959,7 +986,7 @@ function renderWords(){
   $('#wordList').innerHTML = WORDS.map(([u,list]) => `
     <div class="card tight">
       <div class="h3">${u}</div>
-      <div class="words">${list.map(([w,z]) => `<span class="wd"><b class="en">${w}</b><span class="mean">${z}</span></span>`).join('')}</div>
+      <div class="words">${list.map(([w,z]) => `<span class="wd"><b class="en spk" data-say="${esc(w)}">${w}</b><span class="mean">${z}</span></span>`).join('')}</div>
     </div>`).join('');
 }
 
@@ -972,9 +999,9 @@ function renderCheat(){
     </div>`).join('') + `
     <div class="card">
       <h2 class="h2"><i class="bar"></i><span>三句顶用的</span></h2>
-      <div class="sent"><div class="s2">分工</div><div class="s1 en">Two parts. Which one do you want — the first or the second?</div></div>
-      <div class="sent"><div class="s2">抢话 / 澄清</div><div class="s1 en">Sorry to cut in, but 【…】.　／　Sorry, do you mean 【…】?</div></div>
-      <div class="sent"><div class="s2">收束</div><div class="s1 en">Okay, we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</div></div>
+      <div class="sent"><div class="s2">分工</div><div class="s1 en spk" data-say="Two parts. Which one do you want, the first or the second?">Two parts. Which one do you want — the first or the second?</div><div class="tr">分两部分。你想负责哪一个——第一部分还是第二部分？</div></div>
+      <div class="sent"><div class="s2">抢话 / 澄清</div><div class="s1 en spk" data-say="Sorry to cut in, but, and sorry, do you mean?">Sorry to cut in, but 【…】.　／　Sorry, do you mean 【…】?</div><div class="tr">抱歉打断一下，不过【……】。／抱歉，你的意思是【……】吗？</div></div>
+      <div class="sent"><div class="s2">收束</div><div class="s1 en spk" data-say="Okay, we've covered both parts. For me the short answer is something, and you said something. That's about it from us.">Okay, we’ve covered both parts. For me the short answer is 【…】, and you said 【…】. That’s about it from us.</div><div class="tr">好，两个部分我们都谈到了。我的简短回答是【……】，你说的是【……】。我们就说到这儿。</div></div>
     </div>
     <div class="card">
       <h2 class="h2"><i class="bar"></i><span>三条禁忌</span></h2>
@@ -1122,6 +1149,43 @@ $('#clearLog').onclick = () => {
   if(!getLogs().length) return;
   if(confirm('清空全部排练记录？')){ saveLogs([]); renderLogs(); }
 };
+
+/* ================== 点句朗读 ================== */
+let spkEl = null, tipTimer = null;
+function spkTip(msg){
+  let t = document.getElementById('spkTip');
+  if(!t){ t = document.createElement('div'); t.id = 'spkTip'; t.className = 'spktip'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(tipTimer); tipTimer = setTimeout(() => t.classList.remove('on'), 1600);
+}
+function stopSpk(){
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if(spkEl){ spkEl.classList.remove('speaking'); spkEl = null; }
+  if('speechSynthesis' in window){ const b = document.querySelector('[data-act="speak"][data-on="1"]'); if(b){ b.dataset.on='0'; const sp=b.querySelector('span'); if(sp) sp.textContent='朗读取全文'; } }
+}
+function pickVoice(){
+  const vs = speechSynthesis.getVoices() || [];
+  return vs.find(v => /^en[-_]US/i.test(v.lang) && /Samantha|Jenny|Aria|Google US|Microsoft|Zira/i.test(v.name))
+      || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+document.addEventListener('click', (e) => {
+  if(e.target.closest('button, a, summary, input, select, label')) return;
+  const el = e.target.closest('.spk');
+  if(!el) return;
+  if(!('speechSynthesis' in window)){ spkTip('当前浏览器不支持朗读，建议用 Chrome / Edge / Safari 打开'); return; }
+  const txt = (el.dataset.say || el.textContent).trim();
+  if(!txt) return;
+  if(spkEl === el && (speechSynthesis.speaking || speechSynthesis.pending)){ stopSpk(); spkTip('已停止朗读'); return; }
+  stopSpk();
+  const u = new SpeechSynthesisUtterance(txt);
+  u.lang = 'en-US'; u.rate = 0.9;
+  const v = pickVoice(); if(v) u.voice = v;
+  spkEl = el; el.classList.add('speaking');
+  spkTip('🔊 正在朗读 · 再点一次停止');
+  u.onend = u.onerror = () => { if(spkEl === el){ el.classList.remove('speaking'); spkEl = null; } };
+  speechSynthesis.speak(u);
+});
+if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => {}; }
 
 /* ================== 初始化 ================== */
 applyFS(); applyTH();
