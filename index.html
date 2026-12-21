@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f7f4ee">
 <title>口语测试 2 · 双人对话 · 手机版</title>
 <style>
@@ -295,7 +296,7 @@ details[open]>summary{border-bottom:1px solid var(--line)}
     <p style="margin:0 0 .7em"><b>考前一天</b>：只看四张骨架卡，按“中文提示 → 英文短句”过一遍；每个例子只记 3 个关键词（如 U1：电影社 / 305 教室 / 倒排 deadline）。</p>
     <p style="margin:0 0 .7em"><b>进场前 5 分钟</b>：抽到题先看该单元骨架卡，双方 15 秒内定分工，再各自说第一句。</p>
     <p style="margin:0 0 .7em"><b>考场</b>：句子短，语速放慢、句间留半拍，约 2:30–2:45，不超过 3 分钟。忘词就用附录 A 的功能句顶住——说这些句子本身也在得分。</p>
-    <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」整篇连读，也可以点某一句单独听。</p>
+    <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」整篇连读，也可以点某一句单独听；已适配手机和电脑各浏览器，在线语音失败时会自动切到系统朗读。</p>
   </div>
 </section>
 
@@ -891,25 +892,49 @@ function renderUnit(route){
     e.currentTarget.querySelector('span').textContent = doneSet.includes(u.id) ? '✓ 已练过' : '标记已练';
   };
   const sp = v.querySelector('[data-act="speak"]');
-  if(!('speechSynthesis' in window)){ sp.style.display = 'none'; }
-  else sp.onclick = () => speakUnit(u, sp);
+  sp.onclick = () => speakUnit(u, sp);
   v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 
 function speakUnit(u, btn){
-  const synth = window.speechSynthesis;
+  const wasOn = btn.dataset.on === '1';
   stopSpk();
-  synth.cancel();
-  if(btn.dataset.on === '1'){ btn.dataset.on='0'; btn.querySelector('span').textContent='朗读取全文'; return; }
-  btn.dataset.on='1'; btn.querySelector('span').textContent='停止朗读';
+  if(wasOn) return;
+  btn.dataset.on='1';
+  btn.querySelector('span').textContent='停止朗读';
   const lines = u.script.map(s => s[1]);
+  const els = [...document.querySelectorAll('#v-unit .dlg .say .en.spk')];
   let i = 0;
+  let prevEl = null;
+  spkTip('🔊 正在准备朗读全文…');
   const next = () => {
-    if(i >= lines.length || btn.dataset.on !== '1'){ btn.dataset.on='0'; btn.querySelector('span').textContent='朗读取全文'; return; }
-    const utt = new SpeechSynthesisUtterance(lines[i++]);
-    utt.lang = 'en-US'; utt.rate = 0.95;
-    utt.onend = next;
-    synth.speak(utt);
+    if(i >= lines.length || btn.dataset.on !== '1'){
+      if(prevEl) prevEl.classList.remove('speaking');
+      prevEl = null;
+      if(btn.dataset.on === '1'){
+        btn.dataset.on='0';
+        btn.querySelector('span').textContent='朗读取全文';
+        spkTip('朗读完毕');
+      }
+      return;
+    }
+    const idx = i++;
+    if(prevEl) prevEl.classList.remove('speaking');
+    const el = els[idx];
+    if(el){ el.classList.add('speaking'); prevEl = el; }
+    if(i < lines.length) Speech.preload(lines[i]);
+    Speech.speak(lines[idx], {
+      rate: 0.95,
+      onstart: () => { if(i === 1) spkTip('🔊 正在朗读全文 · 再点一次停止'); },
+      onend: next,
+      onerror: () => {
+        if(prevEl) prevEl.classList.remove('speaking');
+        prevEl = null;
+        btn.dataset.on='0';
+        btn.querySelector('span').textContent='朗读取全文';
+        spkTip('朗读失败：请检查网络后重试');
+      }
+    });
   };
   next();
 }
@@ -1010,6 +1035,7 @@ let doneSet = JSON.parse(localStorage.getItem('oral2.done') || '[]');
 const UNITIDS = ['u1','u2','u4','u5'];
 function go(route){
   if(!VIEWS.includes(route)) route = 'home';
+  stopSpk();
   const isUnit = UNITIDS.includes(route);
   VIEWS.forEach(r => {
     if(UNITIDS.includes(r)) return;
@@ -1144,42 +1170,198 @@ $('#clearLog').onclick = () => {
   if(confirm('清空全部排练记录？')){ saveLogs([]); renderLogs(); }
 };
 
-/* ================== 点句朗读 ================== */
+/* ================== 朗读（全浏览器兼容） ================== */
 let spkEl = null, tipTimer = null;
-function spkTip(msg){
+
+function spkTip(msg, ms){
   let t = document.getElementById('spkTip');
   if(!t){ t = document.createElement('div'); t.id = 'spkTip'; t.className = 'spktip'; document.body.appendChild(t); }
   t.textContent = msg; t.classList.add('on');
-  clearTimeout(tipTimer); tipTimer = setTimeout(() => t.classList.remove('on'), 1600);
+  clearTimeout(tipTimer);
+  tipTimer = setTimeout(() => t.classList.remove('on'), ms || 1800);
+}
+
+const Speech = (() => {
+  const canNative = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+  const canAudio = (typeof Audio !== 'undefined');
+  let audio = null, pre = null, seq = 0, nativeVoices = [];
+
+  function loadVoices(){
+    if(!canNative) return;
+    try { nativeVoices = window.speechSynthesis.getVoices() || []; } catch(e){ nativeVoices = []; }
+  }
+  if(canNative){
+    loadVoices();
+    try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); }
+    catch(e){ try { window.speechSynthesis.onvoiceschanged = loadVoices; } catch(e2){} }
+  }
+  function pickVoice(){
+    let vs = nativeVoices && nativeVoices.length ? nativeVoices : [];
+    if(!vs.length && canNative){ try { vs = window.speechSynthesis.getVoices() || []; } catch(e){ vs = []; } }
+    return vs.find(v => /^en[-_]US/i.test(v.lang) && /Samantha|Jenny|Aria|Google US|Microsoft|Zira|Natural/i.test(v.name))
+        || vs.find(v => /^en[-_]US/i.test(v.lang))
+        || vs.find(v => /^en/i.test(v.lang)) || null;
+  }
+  function audioUrl(text){
+    return 'https://fanyi.baidu.com/gettts?lan=en&text=' + encodeURIComponent(text) + '&spd=3&source=web';
+  }
+  function getAudio(){
+    if(!audio){
+      audio = new Audio();
+      audio.preload = 'auto';
+      audio.playsInline = true;
+      audio.setAttribute('playsinline', '');
+      audio.setAttribute('referrerpolicy', 'no-referrer');
+    }
+    return audio;
+  }
+  function clearPre(){
+    if(pre){ try { pre.src = ''; pre.load(); } catch(e){} pre = null; }
+  }
+  function preload(text){
+    if(!canAudio || !text) return;
+    try {
+      clearPre();
+      pre = new Audio();
+      pre.preload = 'auto';
+      pre.setAttribute('referrerpolicy', 'no-referrer');
+      pre.src = audioUrl(text);
+      pre.load();
+    } catch(e){ pre = null; }
+  }
+  function stop(){
+    seq++;
+    if(audio){
+      try {
+        audio.onplaying = audio.onended = audio.onerror = null;
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      } catch(e){}
+    }
+    clearPre();
+    if(canNative){ try { window.speechSynthesis.cancel(); } catch(e){} }
+  }
+  function speakNative(text, my, opts, onfail){
+    if(!canNative || my !== seq){ if(my === seq && onfail) onfail(); return; }
+    let started = false, ended = false, wd = null;
+    const finish = (ok) => {
+      if(ended || my !== seq) return;
+      ended = true;
+      if(wd) clearTimeout(wd);
+      if(ok){ if(opts.onend) opts.onend(); }
+      else if(onfail){ onfail(); }
+    };
+    try {
+      loadVoices();
+      const synth = window.speechSynthesis;
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'en-US';
+      utt.rate = opts.rate || 0.95;
+      utt.pitch = 1;
+      utt.volume = 1;
+      const v = pickVoice();
+      if(v){ try { utt.voice = v; if(v.lang) utt.lang = v.lang; } catch(e){} }
+      utt.onstart = () => { if(my !== seq) return; started = true; if(opts.onstart) opts.onstart(); };
+      utt.onend = () => finish(true);
+      utt.onerror = () => finish(false);
+      try { synth.cancel(); } catch(e){}
+      wd = setTimeout(() => { if(my === seq && !started) finish(false); }, 3200);
+      setTimeout(() => {
+        if(my !== seq || ended) return;
+        try { synth.speak(utt); } catch(e){ finish(false); }
+      }, 45);
+    } catch(e){ if(onfail) onfail(); }
+  }
+  function speak(text, opts){
+    opts = opts || {};
+    const my = ++seq;
+    let started = false, nativeTried = false, finished = false, wd = null;
+    const done = (ok) => {
+      if(finished || my !== seq) return;
+      finished = true;
+      if(wd) clearTimeout(wd);
+      if(audio){ audio.onplaying = audio.onended = audio.onerror = null; }
+      if(ok){ if(opts.onend) opts.onend(); }
+      else if(opts.onerror){ opts.onerror(); }
+    };
+    const mark = () => {
+      if(started || my !== seq || finished) return;
+      started = true;
+      if(opts.onstart) opts.onstart();
+    };
+    const tryNative = () => {
+      if(nativeTried || my !== seq || finished) return;
+      nativeTried = true;
+      if(audio){ try { audio.pause(); audio.onplaying = audio.onended = audio.onerror = null; } catch(e){} }
+      if(!canNative){ done(false); return; }
+      speakNative(text, my, { rate: opts.rate, onstart: mark, onend: () => done(true) }, () => done(false));
+    };
+    if(!canAudio){ tryNative(); return; }
+    const a = getAudio();
+    a.onplaying = mark;
+    a.onended = () => { if(my === seq) done(true); };
+    a.onerror = () => { if(my === seq) tryNative(); };
+    try {
+      a.src = audioUrl(text);
+      a.load();
+      const p = a.play();
+      if(p && p.then){
+        p.then(() => { if(my === seq && !a.paused) mark(); })
+         .catch(() => { if(my === seq) tryNative(); });
+      }
+      wd = setTimeout(() => {
+        if(my !== seq || started || finished || nativeTried) return;
+        if(a.readyState >= 2 && !a.paused){ mark(); }
+        else tryNative();
+      }, 5000);
+    } catch(e){ tryNative(); }
+  }
+  return { speak, stop, preload, get canNative(){ return canNative; }, get canAudio(){ return canAudio; } };
+})();
+
+function resetSpeakBtn(){
+  document.querySelectorAll('[data-act="speak"][data-on="1"]').forEach(b => {
+    b.dataset.on = '0';
+    const sp = b.querySelector('span');
+    if(sp) sp.textContent = '朗读取全文';
+  });
+}
+function clearSpkHighlight(){
+  document.querySelectorAll('.spk.speaking').forEach(e => e.classList.remove('speaking'));
+  spkEl = null;
 }
 function stopSpk(){
-  if('speechSynthesis' in window) window.speechSynthesis.cancel();
-  if(spkEl){ spkEl.classList.remove('speaking'); spkEl = null; }
-  if('speechSynthesis' in window){ const b = document.querySelector('[data-act="speak"][data-on="1"]'); if(b){ b.dataset.on='0'; const sp=b.querySelector('span'); if(sp) sp.textContent='朗读取全文'; } }
+  Speech.stop();
+  clearSpkHighlight();
+  resetSpeakBtn();
 }
-function pickVoice(){
-  const vs = speechSynthesis.getVoices() || [];
-  return vs.find(v => /^en[-_]US/i.test(v.lang) && /Samantha|Jenny|Aria|Google US|Microsoft|Zira/i.test(v.name))
-      || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
-}
+
 document.addEventListener('click', (e) => {
   if(e.target.closest('button, a, summary, input, select, label')) return;
   const el = e.target.closest('.spk');
   if(!el) return;
-  if(!('speechSynthesis' in window)){ spkTip('当前浏览器不支持朗读，建议用 Chrome / Edge / Safari 打开'); return; }
-  const txt = (el.dataset.say || el.textContent).trim();
+  const txt = (el.dataset.say || el.textContent || '').replace(/\s+/g, ' ').trim();
   if(!txt) return;
-  if(spkEl === el && (speechSynthesis.speaking || speechSynthesis.pending)){ stopSpk(); spkTip('已停止朗读'); return; }
+  if(spkEl === el && el.classList.contains('speaking')){
+    stopSpk();
+    spkTip('已停止朗读');
+    return;
+  }
   stopSpk();
-  const u = new SpeechSynthesisUtterance(txt);
-  u.lang = 'en-US'; u.rate = 0.9;
-  const v = pickVoice(); if(v) u.voice = v;
-  spkEl = el; el.classList.add('speaking');
-  spkTip('🔊 正在朗读 · 再点一次停止');
-  u.onend = u.onerror = () => { if(spkEl === el){ el.classList.remove('speaking'); spkEl = null; } };
-  speechSynthesis.speak(u);
+  spkEl = el;
+  el.classList.add('speaking');
+  spkTip('🔊 正在准备朗读…');
+  Speech.speak(txt, {
+    rate: 0.9,
+    onstart: () => { if(spkEl === el) spkTip('🔊 正在朗读 · 再点一次停止'); },
+    onend: () => { if(spkEl === el){ el.classList.remove('speaking'); spkEl = null; } },
+    onerror: () => {
+      if(spkEl === el){ el.classList.remove('speaking'); spkEl = null; }
+      spkTip('朗读失败：请检查网络后重试');
+    }
+  });
 });
-if('speechSynthesis' in window){ speechSynthesis.onvoiceschanged = () => {}; }
 
 /* ================== 初始化 ================== */
 applyFS(); applyTH();
