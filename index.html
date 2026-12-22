@@ -241,6 +241,62 @@ details[open]>summary{border-bottom:1px solid var(--line)}
   background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:600;border-radius:999px;padding:7px 15px;z-index:90;
   opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.22)}
 .spktip.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 背诵导图 ===== */
+.map-tabs{display:flex;gap:7px;overflow-x:auto;padding:0 0 2px;scrollbar-width:none}
+.map-tabs::-webkit-scrollbar{display:none}
+.mtab{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink-2);border-radius:10px;padding:8px 11px;font-size:13.5px;cursor:pointer;font-family:inherit;line-height:1.25;text-align:left}
+.mtab b{display:block;font-size:14px}
+.mtab span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+.mtab[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mtab[aria-current="true"] span{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.map-tools{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 0}
+.map-tools .btn{padding:8px 12px;font-size:13.5px}
+.map-tools .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+html[data-theme="dark"] .map-tools .btn[aria-pressed="true"]{color:#1b1510}
+.map-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 2px}
+.map-flow span{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.map-flow i{font-style:normal;color:var(--muted);font-size:12px}
+.mapwrap{--mc:var(--accent);--mcs:var(--accent-soft)}
+.mapwrap[data-unit="u2"]{--mc:var(--teal);--mcs:var(--teal-soft)}
+.mapwrap[data-unit="u4"]{--mc:#355f9e;--mcs:#eaf0fa}
+html[data-theme="dark"] .mapwrap[data-unit="u4"]{--mc:#8ab0ee;--mcs:#1d283a}
+.mapwrap[data-unit="u5"]{--mc:#6b6b1f;--mcs:#f3f3e0}
+html[data-theme="dark"] .mapwrap[data-unit="u5"]{--mc:#c2c56a;--mcs:#292a1b}
+.map-root{position:relative;background:var(--mcs);border:1.5px solid color-mix(in srgb,var(--mc) 48%,var(--line));border-radius:18px;padding:17px 15px 15px;box-shadow:var(--shadow);text-align:center}
+.mr-top{font-size:12px;font-weight:700;color:var(--mc);letter-spacing:.08em}
+.mr-theme{font-size:21px;font-weight:700;line-height:1.4;margin:5px 0 2px;letter-spacing:-.01em}
+.mr-line{font-size:16.5px;font-weight:600;line-height:1.55;color:var(--mc);padding:0 18px}
+.mr-zh{font-size:13.5px;color:var(--muted);margin-top:2px}
+.mr-mnem{display:inline-block;text-align:left;font-size:13px;line-height:1.6;color:var(--ink-2);background:color-mix(in srgb,var(--card) 78%,transparent);border:1px dashed color-mix(in srgb,var(--mc) 38%,var(--line));border-radius:10px;padding:8px 10px;margin-top:11px;max-width:100%}
+.mr-mnem b{color:var(--mc);font-weight:700;margin-right:4px}
+.mr-jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:11px}
+.mr-jump button{border:1px solid color-mix(in srgb,var(--mc) 35%,var(--line));background:var(--card);color:var(--ink);border-radius:999px;padding:4px 9px;font-size:12.5px;cursor:pointer;font-family:inherit;line-height:1.3}
+.mr-jump button b{color:var(--mc);margin-right:2px}
+.map-rail{margin-top:14px}
+.map-node{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow);scroll-margin-top:118px}
+.map-node + .map-arrow{display:flex;align-items:center;gap:6px;justify-content:center;color:var(--mc);font-size:12px;font-weight:600;padding:7px 0;letter-spacing:.05em}
+.map-arrow::before,.map-arrow::after{content:"";height:1px;flex:1;background:color-mix(in srgb,var(--mc) 25%,var(--line))}
+.mn-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.mn-num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--mc);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+html[data-theme="dark"] .mn-num{color:#1b1510}
+.mn-role{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35}
+.mn-time{margin-left:auto;flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mn-hook{font-size:13.5px;line-height:1.55;color:var(--mc);font-weight:600;margin:0 0 9px}
+.mn-beats{display:grid;gap:5px}
+.mn-beat{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:baseline;font-size:14px;line-height:1.52}
+.mb-zh{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.mb-en{font-size:14.5px;color:var(--ink-2);min-width:0;overflow-wrap:anywhere}
+.mn-anchor{margin-top:10px;background:var(--mcs);border-radius:10px;padding:9px 10px}
+.mn-alabel{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--mc)}
+.mn-asent{font-size:15.5px;font-weight:600;line-height:1.58;margin-top:2px;padding-right:24px;position:relative}
+.mn-asent.spk::after{position:absolute;right:2px;top:4px;margin:0}
+.mn-azh{font-size:12.5px;line-height:1.5;color:var(--muted);margin-top:3px}
+.map-foot{display:flex;gap:9px;margin:2px 0 8px}
+.map-foot .btn{flex:1}
+.mapwrap.hide-en .en-blur:not(.peek),.mapwrap.hide-zh .zh-blur:not(.peek){filter:blur(5px);opacity:.52;cursor:pointer;user-select:none}
+.mapwrap.hide-en .en-blur:not(.peek)::after,.mapwrap.hide-zh .zh-blur:not(.peek)::after{opacity:.25}
+
 </style>
 </head>
 <body>
@@ -298,6 +354,30 @@ details[open]>summary{border-bottom:1px solid var(--line)}
     <p style="margin:0 0 .7em"><b>考场</b>：句子短，语速放慢、句间留半拍，约 2:30–2:45，不超过 3 分钟。忘词就用附录 A 的功能句顶住——说这些句子本身也在得分。</p>
     <p class="note" style="margin:0">点右下角按钮可随时开 3 分钟计时，到 0:15 / 1:15 / 2:15 / 2:45 会提示当前该做什么。每篇可点「朗读取全文」整篇连读，也可以点某一句单独听；已适配手机和电脑各浏览器，在线语音失败时会自动切到系统朗读。</p>
   </div>
+</section>
+
+
+<!-- ================= 背诵导图 ================= -->
+<section class="view" id="v-map">
+  <div class="card">
+    <h1 class="h1">背诵导图</h1>
+    <p class="muted" style="margin:0">四篇共用一条主线，一篇只记 <b>5 个画面</b>。每个画面先记中文钩子，再记 2–4 个关键词，最后只背 1 句骨架；细句子用关键词自己接。</p>
+    <div class="map-flow">
+      <span>拆两问</span><i>→</i><span>给立场</span><i>→</i><span>举例子</span><i>→</i><span>接/转</span><i>→</i><span>追问</span><i>→</i><span>收金句</span>
+    </div>
+    <p class="note" style="margin-top:12px"><b>四遍背法</b>：① 顺画面：看中文钩子把 5 个节点讲一遍；② 遮英文：看中文提示说英文骨架；③ 遮中文：看英文关键词回忆整句；④ 只背口诀＋每节点「必背骨架」，再回逐句稿过一遍。点句子仍可朗读，遮住的句子点一下先显示、再点一下朗读。</p>
+  </div>
+
+  <div class="card tight">
+    <div class="map-tabs" id="mapTabs"></div>
+    <div class="map-tools">
+      <button class="btn" id="mapHideEn" aria-pressed="false">遮住英文</button>
+      <button class="btn" id="mapHideZh" aria-pressed="false">遮住中文</button>
+      <button class="btn ghost" id="mapReset">恢复全部</button>
+    </div>
+  </div>
+
+  <div id="mapRoot"></div>
 </section>
 
 <!-- ================= 单元页 ================= -->
@@ -533,7 +613,7 @@ const UNITS = [
   ],
   script:[
     ["A", "Three minutes. First: how does social media affect mental health? Then: online or face to face?", "三分钟。先讲：社交媒体怎样影响心理健康？再讲：线上还是面对面？", "拆题（Q1 用原话）"],
-    ["B", "I’ll take the first. You go.", "我接第一部分。你先说。", "接题"],
+    ["B", "You start with the first. I’ll follow.", "你先说第一问，我跟着接。", "接题＋分工"],
     ["A", "My view is simple: the app is not bad, but the use is.", "我的观点很简单：软件本身不坏，坏的是用法。", "Q1 观点"],
     ["B", "Can you give me an example?", "能举个例子吗？", "追问"],
     ["A", "Last month I watched short videos until two in the morning.", "上个月我刷短视频一直刷到凌晨两点。", "例子：刷到凌晨两点"],
@@ -788,12 +868,13 @@ const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.tri
 const esc = (t) => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
 const NAV = [
- ['home','首页'],['u1','U1'],['u2','U2'],['u4','U4'],['u5','U5'],
+ ['home','首页'],['map','导图'],['u1','U1'],['u2','U2'],['u4','U4'],['u5','U5'],
  ['extra','备用例子'],['appendix','附录'],['words','词表'],['log','排练'],['cheat','速查']
 ];
 
 const TOC = [
  ['home','总览','三分钟时间轴 · 目录 · 用法',''],
+ ['map','背诵导图','每篇 5 个画面 · 口诀 · 挖空自测','图'],
  ['u1','U1-1　College Life','大学生活：怎么过得值 · 320 词 / 2:40','U1'],
  ['u2','U2-1　Parents’ Love','亲情：和谐与坦诚 · 293 词 / 2:26','U2'],
  ['u4','U4-1　Social Media','社交媒体：心理与人际 · 305 词 / 2:32','U4'],
@@ -844,6 +925,7 @@ function unitSection(u, idx){
     <div class="btnrow" style="margin:12px 0 0">
       <button class="btn primary" data-act="timer"><span>计时 3:00</span></button>
       <button class="btn" data-act="speak"><span>朗读取全文</span></button>
+      <button class="btn" data-act="map"><span>背诵导图</span></button>
       <button class="btn" data-act="done"><span>${doneSet.includes(u.id) ? '✓ 已练过' : '标记已练'}</span></button>
     </div>
   </div>
@@ -893,6 +975,7 @@ function renderUnit(route){
   };
   const sp = v.querySelector('[data-act="speak"]');
   sp.onclick = () => speakUnit(u, sp);
+  v.querySelector('[data-act="map"]').onclick = () => { mapCur = u.id; go('map'); };
   v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
 }
 
@@ -1028,8 +1111,100 @@ function renderCheat(){
     </div>`;
 }
 
+
+/* ================== 背诵导图 ================== */
+const MAPS = {"u1": {"one": "少选一点，做完它", "goldenEn": "The degree is the floor, and trying is the rest.", "goldenZh": "学位是地板，其余的靠尝试。", "mnemonic": "两半题 → 换一退一 → 305 倒排 → 学位地板 → 少选做完", "nodes": [{"short": "拆题", "role": "拆题 · 分工", "time": "0:00–0:15", "hook": "两半题，先定谁答哪半", "beats": [["拆题", "how to make college rewarding / degree or yourself"], ["分工", "Rewarding first. You start. / I’ll take the degree part."]], "anchor": "Ready? Two parts: how to make college rewarding, and degree or yourself.", "anchorZh": "准备好了吗？两个部分：怎样让大学生活更有收获，还有‘学位还是认识你自己’。"}, {"short": "换一退一", "role": "Q1 主张 · 换不是加", "time": "0:15–1:10", "hook": "一学期只做一件事：退一进一", "beats": [["主张", "one thing a term: one elective, one contest"], ["澄清", "I swap. I dropped the film club before I joined the contest team."], ["反例", "three clubs, finished nothing"]], "anchor": "My answer is one thing a term: one elective, one contest.", "anchorZh": "我的答案是：一学期只做一件事——一门选修课、一次比赛。"}, {"short": "305 首轮", "role": "例子 · 305 首轮", "time": "1:10–1:55", "hook": "305 出局 → 倒排 deadline → 变成技能", "beats": [["地点", "lost in the first round, in room 305"], ["收获", "plan backwards from the deadline"], ["证明", "a skill, not a story / still use it in lab work"]], "anchor": "I learned to plan backwards from the deadline. That habit stays after college.", "anchorZh": "我学会了从截止日期倒着排计划。这个习惯大学毕业以后也会留着。"}, {"short": "学位地板", "role": "Q2 对比 · 学位 vs 自己", "time": "1:55–2:30", "hook": "A 站学位，B 站认识自己，最后合题", "beats": [["A 立场", "degree view — a good transcript opens the door"], ["B 立场", "college is about finding who I am"], ["合题", "degree is the floor, trying is the rest"]], "anchor": "The degree is the floor, and trying is the rest.", "anchorZh": "学位是地板，其余的靠尝试。"}, {"short": "收尾", "role": "追问 · 收尾", "time": "2:30–3:00", "hook": "没梦想怎么办 → 先拿学位再试 → 一句收", "beats": [["追问", "What about a student with no clear dream?"], ["回答", "Start with a degree, then try things. A plan can grow."], ["语法", "If I had kept three clubs, I would have been exhausted."], ["收束", "choose a little, and finish it / That’s about it from us."]], "anchor": "So my short answer is: choose a little, and finish it.", "anchorZh": "所以我的简短回答是：少选一点，然后把它做完。"}]}, "u2": {"one": "先问人，再问事；坦诚挑时机", "goldenEn": "Blood is thicker than water. But trust needs talks.", "goldenZh": "血浓于水。但信任需要靠交谈来建立。", "mnemonic": "两问分工 → 周电话先问好 → 午饭照片 → 留校机器人 → 沉默≠坦诚 → 周日开口 → 血浓于水", "nodes": [{"short": "拆题", "role": "拆题 · 分工", "time": "0:00–0:15", "hook": "两问：和谐关系 / 听话还是坦诚", "beats": [["拆题", "build a harmonious relationship / obey or be honest"], ["分工", "B 先 Q1：one fixed call a week；A 接 Q2"]], "anchor": "Three minutes. First, how to build a harmonious relationship with parents. Then, obey or be honest.", "anchorZh": "三分钟。先讲怎样和父母建立和谐的关系，再讲听话还是坦诚。"}, {"short": "电话+照片", "role": "Q1 做法 · 电话＋午饭照片", "time": "0:15–1:05", "hook": "固定电话 → 先问人 → 午饭照片报平安", "beats": [["主张", "one fixed call a week — First I ask how they are"], ["反例", "A replies to voice messages late — late hurts more than none"], ["办法", "send a photo of your lunch — It says: I am fine."]], "anchor": "Then send a photo of your lunch. It says: I am fine.", "anchorZh": "那就发一张午饭的照片。它等于在说：我很好。"}, {"short": "留校项目", "role": "难题 · 回家 vs 留校", "time": "1:05–1:40", "hook": "父母懂专业但想他回家；实验室在校内；他只说忙", "beats": [["冲突", "They understand my major, but they want me home."], ["原因", "a robot project to finish / The lab is on campus."], ["回避", "I just said I was busy. — silence, not honesty"]], "anchor": "They understand my major, but they want me home this holiday.", "anchorZh": "他们理解我的专业，但他们想让我假期回家。"}, {"short": "坦诚时机", "role": "Q2 立场 · 坦诚挑时机", "time": "1:40–2:15", "hook": "沉默≠坦诚；平静的语气＋好时机", "beats": [["立场", "Honest, but with a calm tone and a good time."], ["原话", "Even when you disagree? — Yes, especially then."], ["做法", "Say it once, in private. / On the phone at night, not at dinner."]], "anchor": "Honest, but with a calm tone and a good time.", "anchorZh": "坦诚，但语气要平静，还要挑个好时机。"}, {"short": "收尾", "role": "兑现 · 周日电话＋收尾", "time": "2:15–3:00", "hook": "周日讲项目 → 父母想你但信你 → 谚语收", "beats": [["行动", "Last Sunday I called them and told them about my robot project."], ["反应", "We miss you, but we trust you."], ["语法", "If I had spoken earlier, we would be less stuck."], ["金句", "Blood is thicker than water. But trust needs talks."]], "anchor": "Blood is thicker than water. But trust needs talks.", "anchorZh": "血浓于水。但信任需要靠交谈来建立。"}]}, "u4": {"one": "软件不坏，用法才坏；桥不是家", "goldenEn": "A bridge, not a home. Meet one friend a week.", "goldenZh": "是一座桥，不是一个家。每周至少见一个朋友。", "mnemonic": "两问分工 → 刷到两点 → 手机睡桌 → 关弹窗/班级群 → Fine 三层 → 沉默打不出 → 桥不是家", "nodes": [{"short": "拆题", "role": "拆题 · 分工", "time": "0:00–0:15", "hook": "两问：心理健康 / 线上 vs 面对面", "beats": [["拆题", "social media affect mental health / online or face to face?"], ["分工", "A 起 Q1；B 追问；Q2 由 B 答"]], "anchor": "Three minutes. First: how does social media affect mental health? Then: online or face to face?", "anchorZh": "三分钟。先讲：社交媒体怎样影响心理健康？再讲：线上还是面对面？"}, {"short": "刷到两点", "role": "Q1 影响 · 刷到两点", "time": "0:15–1:10", "hook": "软件不坏，用法才坏；刷到两点 → 第二天三连", "beats": [["观点", "the app is not bad, but the use is"], ["例子", "watched short videos until two in the morning"], ["机制", "The app learns what holds your thumb."], ["后果", "Wired, slow, and late. My mood dropped."]], "anchor": "My view is simple: the app is not bad, but the use is.", "anchorZh": "我的观点很简单：软件本身不坏，坏的是用法。"}, {"short": "两规则", "role": "办法 · 两条小规则", "time": "1:10–1:50", "hook": "手机睡书桌 → 关弹窗 → 班级群也有用", "beats": [["规则1", "my phone sleeps on the desk, not by my bed"], ["金句", "compare our Tuesday with their best day"], ["规则2", "turn off pop-ups at night / leave my phone in my room at dinner"], ["反例", "class group has every notice — never miss a deadline"]], "anchor": "We compare our Tuesday with their best day.", "anchorZh": "我们拿自己的星期二去比别人的最好一天。"}, {"short": "桥 vs 家", "role": "Q2 立场 · 补充不是替代", "time": "1:50–2:20", "hook": "文字没语气 → Fine 三层 → 沉默打不出", "beats": [["立场", "a supplement, not a replacement"], ["理由1", "Text loses your tone. “Fine” can mean three things."], ["理由2", "A real friend can sit with you in silence. / You can’t type a silence."]], "anchor": "No. It is a supplement, not a replacement.", "anchorZh": "不能。它是补充，不是替代。"}, {"short": "收尾", "role": "比喻 · 收尾", "time": "2:20–3:00", "hook": "远友是桥不是家 → 每周见一个 → If＋谚语收", "beats": [["让步", "For friends far away, online is a bridge."], ["金句", "A bridge, not a home. Meet one friend a week."], ["语法", "If I were you, I would set one no-phone hour a day."], ["谚语", "Practice makes perfect, even at putting it down. / Use it with a purpose."]], "anchor": "A bridge, not a home. Meet one friend a week.", "anchorZh": "是一座桥，不是一个家。每周至少见一个朋友。"}]}, "u5": {"one": "友其德：底线是美德，上面容得下不同", "goldenEn": "Wider on the surface, firmer at the bottom.", "goldenZh": "表面上更宽，底线上更严。", "mnemonic": "三问点名 → 买药带饭 → 私下说一次 → 诚实忠诚勇气 → fun→方向 → 更宽更严 → 美德是底线", "nodes": [{"short": "三问点名", "role": "三问点名", "time": "0:00–0:15", "hook": "谚语 / 品质 / 有没有变，三问一次点名", "beats": [["三问", "the saying / the qualities / any change"], ["起手", "A 起：Let’s start."]], "anchor": "Okay, three questions: the saying, the qualities, and any change. Let’s start.", "anchorZh": "好，三个问题：这句谚语、朋友的品质，还有有没有变化。我们开始吧。"}, {"short": "友其德", "role": "Q1 释义 · 友其德", "time": "0:15–1:00", "hook": "交人品不交笑话 → 室友买药带饭 → 私下说真话", "beats": [["释义", "befriend the person, not his jokes / choose his character"], ["落点", "he keeps his word"], ["例子1", "had a fever — roommate bought medicine + dinner; asked for nothing back"], ["例子2", "told me my idea was weak, in private — He was right."]], "anchor": "The saying means: befriend the person, not his jokes.", "anchorZh": "这句话的意思是：交的是这个人，不是他的笑话。"}, {"short": "三品质", "role": "Q2 品质 · 诚实＋忠诚＋勇气", "time": "1:00–1:45", "hook": "两品质 → 边界私下说一次 → A 补勇气", "beats": [["两品质", "Honesty first, then loyalty. — stays when it is boring"], ["边界", "Say it once, in private, and mean to help."], ["勇气", "tells you hard things to your face / still sits with you after that"]], "anchor": "Honesty first, then loyalty. Someone who stays when it is boring.", "anchorZh": "首要是诚实，其次是忠诚。无聊的时候还留下来的人。"}, {"short": "fun→方向", "role": "Q3 变化 · fun → 方向", "time": "1:45–2:25", "hook": "高中图好玩 → 现在看方向 → 异地吵架又和好", "beats": [["过去", "In high school I chose friends for fun."], ["现在", "Now I look at shared direction."], ["原因", "My best friend from high school moved away."], ["故事", "a phone fight — talked for two hours and stayed friends"]], "anchor": "In high school I chose friends for fun. Now I look at shared direction.", "anchorZh": "高中的时候我交朋友就图个好玩。现在我看的是方向是否一致。"}, {"short": "更宽更严", "role": "升华 · 收尾", "time": "2:25–3:00", "hook": "更包容 → 更宽也更严 → If 虚拟 → 谚语收", "beats": [["变化", "I am more tolerant of differences."], ["金句", "Wider on the surface, firmer at the bottom."], ["语法", "If I had judged my lab partner by habits, I would have missed a friend."], ["谚语", "A friend in need is a friend indeed. / virtue is the floor of friendship"]], "anchor": "Wider on the surface, firmer at the bottom.", "anchorZh": "表面上更宽，底线上更严。"}]}};
+let mapCur = 'u1', mapHideEn = false, mapHideZh = false;
+
+function syncMapTools(){
+  const wrap = document.querySelector('#mapRoot .mapwrap');
+  if(wrap){
+    wrap.classList.toggle('hide-en', mapHideEn);
+    wrap.classList.toggle('hide-zh', mapHideZh);
+  }
+  const be = document.getElementById('mapHideEn'), bz = document.getElementById('mapHideZh');
+  if(be){ be.textContent = mapHideEn ? '显示英文' : '遮住英文'; be.setAttribute('aria-pressed', mapHideEn); }
+  if(bz){ bz.textContent = mapHideZh ? '显示中文' : '遮住中文'; bz.setAttribute('aria-pressed', mapHideZh); }
+}
+
+function renderMap(){
+  const u = UNITS.find(x => x.id === mapCur) || UNITS[0];
+  const m = MAPS[u.id];
+  const tabs = document.getElementById('mapTabs');
+  tabs.innerHTML = UNITS.map(x => `<button class="mtab" data-mu="${x.id}" aria-current="${x.id === u.id}"><b>${x.code.split('-')[0]}</b><span>${x.en}</span></button>`).join('');
+  tabs.querySelectorAll('[data-mu]').forEach(b => b.onclick = () => { mapCur = b.dataset.mu; renderMap(); });
+
+  const nodes = m.nodes.map((n, i) => `
+    <article class="map-node" id="mn-${i}">
+      <div class="mn-head">
+        <span class="mn-num">${i+1}</span>
+        <span class="mn-role zh-blur">${n.role}</span>
+        <span class="mn-time">${n.time}</span>
+      </div>
+      <div class="mn-hook zh-blur">${n.hook}</div>
+      <div class="mn-beats">
+        ${n.beats.map(([zh, en]) => `<div class="mn-beat"><span class="mb-zh zh-blur">${zh}</span><span class="mb-en en en-blur">${en}</span></div>`).join('')}
+      </div>
+      <div class="mn-anchor">
+        <div class="mn-alabel">必背骨架</div>
+        <div class="mn-asent en spk en-blur" data-say="${esc(n.anchor)}">${n.anchor}</div>
+        <div class="mn-azh zh-blur">${n.anchorZh || ''}</div>
+      </div>
+    </article>`).join('<div class="map-arrow"><span>↓</span></div>');
+
+  document.getElementById('mapRoot').innerHTML = `
+    <div class="mapwrap" data-unit="${u.id}">
+      <div class="map-root">
+        <div class="mr-top">${u.code} · ${u.en}</div>
+        <div class="mr-theme zh-blur">${m.one}</div>
+        <div class="mr-line en spk en-blur" data-say="${esc(m.goldenEn)}">${m.goldenEn}</div>
+        <div class="mr-zh zh-blur">${m.goldenZh}</div>
+        <div class="mr-mnem"><b>口诀</b>${m.mnemonic}</div>
+        <div class="mr-jump">
+          ${m.nodes.map((n, i) => `<button data-jump="${i}"><b>${i+1}</b>${n.short}</button>`).join('')}
+        </div>
+      </div>
+      <div class="map-rail">${nodes}</div>
+      <div class="map-foot">
+        <button class="btn primary" data-go="${u.id}"><span>看这篇逐句稿</span></button>
+        <button class="btn" data-go="cheat"><span>考前一页速查</span></button>
+      </div>
+    </div>`;
+
+  const wrap = document.querySelector('#mapRoot .mapwrap');
+  wrap.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+    const el = document.getElementById('mn-' + b.dataset.jump);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  wrap.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  syncMapTools();
+}
+
+document.getElementById('mapHideEn').onclick = () => { mapHideEn = !mapHideEn; syncMapTools(); };
+document.getElementById('mapHideZh').onclick = () => { mapHideZh = !mapHideZh; syncMapTools(); };
+document.getElementById('mapReset').onclick = () => {
+  mapHideEn = false; mapHideZh = false;
+  document.querySelectorAll('#mapRoot .peek').forEach(x => x.classList.remove('peek'));
+  syncMapTools();
+};
+
+/* 遮住时先点开、不直接朗读；显示后再点才会读 */
+document.addEventListener('click', (e) => {
+  const wrap = e.target.closest('.mapwrap');
+  if(!wrap) return;
+  const bl = e.target.closest('.en-blur,.zh-blur');
+  if(!bl || bl.classList.contains('peek')) return;
+  const hidden = (wrap.classList.contains('hide-en') && bl.classList.contains('en-blur'))
+              || (wrap.classList.contains('hide-zh') && bl.classList.contains('zh-blur'));
+  if(hidden){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    bl.classList.add('peek');
+  }
+}, true);
+
 /* ================== 路由 ================== */
-const VIEWS = ['home','u1','u2','u4','u5','extra','appendix','words','log','cheat'];
+const VIEWS = ['home','map','u1','u2','u4','u5','extra','appendix','words','log','cheat'];
 let doneSet = JSON.parse(localStorage.getItem('oral2.done') || '[]');
 
 const UNITIDS = ['u1','u2','u4','u5'];
@@ -1043,6 +1218,7 @@ function go(route){
     if(s) s.classList.toggle('on', r === route);
   });
   document.getElementById('v-unit').classList.toggle('on', isUnit);
+  if(route === 'map') renderMap();
   if(isUnit) renderUnit(route);
   renderNav(route);
   location.hash = route;
